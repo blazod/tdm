@@ -234,13 +234,13 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="badge">الإصدار <span class="num">v1.0.2</span> • لويندوز 10 و 11 (<span class="num">x64</span>)</div>
+      <div class="badge">الإصدار <span class="num"><span id="verBadge">v1.0.2</span></span> • لويندوز 10 و 11 (<span class="num">x64</span>)</div>
       <h1>حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager</h1>
       <p>
         مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل اليوتيوب وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge.
       </p>
       <div class="cta-row">
-        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.0.0.exe">
+        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.0.2.exe">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           تحميل TDM لويندوز (Setup .exe)
         </a>
@@ -321,7 +321,7 @@
         <div class="step">
           <div class="step-num num">01</div>
           <h3>حمّل وثبّت البرنامج</h3>
-          <p style="font-size:13px; color:var(--m); margin-top:4px;">شغّل ملف <span class="num">Thunder-Download-Manager-Setup-1.0.0.exe</span> واتبع خطوات التثبيت.</p>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;">شغّل ملف <span class="num" id="stepExeName">Thunder-Download-Manager-Setup-1.0.2.exe</span> واتبع خطوات التثبيت.</p>
         </div>
         <div class="step">
           <div class="step-num num">02</div>
@@ -361,13 +361,29 @@
       .then((releases) => {
         if (!Array.isArray(releases)) return;
         let total = 0;
+        let latestExe = null;
+        let latestTag = null;
         for (const rel of releases) {
           for (const asset of (rel.assets || [])) {
-            if (asset.name && asset.name.endsWith('.exe')) total += asset.download_count || 0;
+            if (asset.name && asset.name.endsWith('.exe')) {
+              total += asset.download_count || 0;
+              if (!latestExe && !rel.draft && !rel.prerelease) {
+                latestExe = asset;
+                latestTag = rel.tag_name;
+              }
+            }
           }
         }
         baseCount = total;
         updateCounterDisplay(baseCount);
+        if (latestExe) {
+          const btn = document.getElementById('downloadBtn');
+          if (btn) btn.href = latestExe.browser_download_url;
+          const stepExe = document.getElementById('stepExeName');
+          if (stepExe) stepExe.textContent = latestExe.name;
+          const vb = document.getElementById('verBadge');
+          if (vb && latestTag) vb.textContent = latestTag.startsWith('v') ? latestTag : ('v' + latestTag);
+        }
       })
       .catch(() => {});
 
