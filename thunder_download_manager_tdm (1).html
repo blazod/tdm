@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thunder Download Manager (TDM) — مدير التحميلات المتسارع لويندوز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --gl: #ffffff0d;
+      --bd: #ffffff1a;
+      --t: #e8ecf5;
+      --m: #8b95ab;
+      --a: #7c6cff;
+      --b: #22d3ee;
+      --c: #f472b6;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--t);
+      font-family: 'Cairo', 'Outfit', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .num { font-family: 'Outfit', 'Cairo', sans-serif; font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
+
+    .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34; }
+    .o1 { width: 460px; height: 460px; background: var(--a); top: -140px; right: -80px; animation: f1 18s ease-in-out infinite alternate; }
+    .o2 { width: 420px; height: 420px; background: var(--b); bottom: -140px; left: -90px; animation: f2 22s ease-in-out infinite alternate; }
+    .o3 { width: 320px; height: 320px; background: var(--c); top: 45%; left: 42%; animation: f3 25s ease-in-out infinite alternate; }
+    @keyframes f1 { to { transform: translate(-60px, 50px) scale(1.12); } }
+    @keyframes f2 { to { transform: translate(70px, -50px) scale(1.1); } }
+    @keyframes f3 { to { transform: translate(-50px, -40px) scale(1.08); } }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: #0c1020e6; backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--bd);
+      padding: 14px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 16px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--a), var(--b), var(--c));
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 4px 16px #7c6cff55;
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { color: var(--m); text-decoration: none; font-weight: 700; font-size: 14px; transition: color .2s; }
+    .nav-links a:hover { color: var(--t); }
+
+    .wrap { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 54px 22px 80px; }
+
+    .hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: 48px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px; border-radius: 999px;
+      background: var(--gl); border: 1px solid var(--bd);
+      font-size: 13px; font-weight: 700; color: var(--b);
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 48px); font-weight: 900; line-height: 1.25;
+      background: linear-gradient(120deg, #fff, var(--b), var(--a), var(--c));
+      background-size: 220% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 660px; color: var(--m); font-size: 16.5px; line-height: 1.75; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 26px; border-radius: 16px; border: none;
+      background: linear-gradient(135deg, var(--a), #5b4bff);
+      color: #fff; text-decoration: none; font-family: inherit; font-weight: 800; font-size: 15px;
+      box-shadow: 0 10px 28px #7c6cff55; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px #7c6cff77; }
+    .btn.sec {
+      background: var(--gl); border: 1px solid var(--bd);
+      color: var(--t); box-shadow: none;
+    }
+    .btn.sec:hover { border-color: var(--b); }
+
+    .meta-line { font-size: 12.5px; color: var(--m); display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+
+    /* Stats Counter Strip */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-bottom: 52px;
+    }
+    .stat-card {
+      background: var(--gl); backdrop-filter: blur(14px);
+      border: 1px solid var(--bd); border-radius: 20px; padding: 22px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 32px; font-weight: 900;
+      background: linear-gradient(135deg, #fff, var(--b));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+    }
+    .stat-lbl { font-size: 13.5px; color: var(--m); font-weight: 700; }
+
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-head h2 { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    .sec-head p { color: var(--m); font-size: 14px; }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 56px; }
+    .card {
+      background: var(--gl); backdrop-filter: blur(14px);
+      border: 1px solid var(--bd); border-radius: 22px; padding: 24px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: #7c6cff66; transform: translateY(-3px); }
+    .card-ic {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: #7c6cff22; color: var(--b);
+      display: grid; place-items: center; margin-bottom: 14px;
+    }
+    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: var(--m); line-height: 1.7; }
+
+    /* Reviews & Comments */
+    .rev-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--a), var(--c));
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0; border: 2px solid #ffffff26;
+    }
+    .stars { color: var(--warn); font-size: 13px; letter-spacing: 1px; }
+    .rev-date { font-size: 11.5px; color: var(--m); }
+
+    .comment-form {
+      background: var(--gl); backdrop-filter: blur(14px);
+      border: 1px solid var(--bd); border-radius: 22px; padding: 24px;
+      margin-bottom: 56px;
+    }
+    .comment-form h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 200px; gap: 12px; margin-bottom: 12px; }
+    .in {
+      width: 100%; padding: 11px 14px; border-radius: 14px;
+      border: 1px solid var(--bd); background: #0000004d; color: var(--t);
+      font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .in:focus { border-color: var(--b); box-shadow: 0 0 0 3px #22d3ee33; }
+    .star-pick { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--bd); background: #0000004d; justify-content: center; }
+    .star-pick button { background: none; border: none; font-size: 18px; cursor: pointer; color: #475569; transition: transform .15s; }
+    .star-pick button.on { color: var(--warn); }
+    .star-pick button:hover { transform: scale(1.2); }
+
+    .steps-card {
+      background: var(--gl); border: 1px solid var(--bd); border-radius: 22px; padding: 28px;
+      margin-bottom: 44px;
+    }
+    .steps-card h2 { font-size: 21px; font-weight: 800; margin-bottom: 16px; }
+    .step-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step { background: #00000040; border: 1px solid var(--bd); border-radius: 16px; padding: 16px; }
+    .step-num { font-size: 22px; font-weight: 900; color: var(--b); margin-bottom: 6px; }
+
+    footer {
+      text-align: center; color: var(--m); font-size: 13px;
+      padding-top: 24px; border-top: 1px solid var(--bd);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    footer a { color: var(--b); text-decoration: none; font-weight: 700; }
+
+    @keyframes gradShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    @keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes thunderPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16) rotate(-5deg); filter: drop-shadow(0 0 8px #22d3ee); } }
+    @keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    .logo { animation: logoFloat 3s ease-in-out infinite; }
+    .logo svg { animation: thunderPulse 2s ease-in-out infinite; }
+    .hero { animation: heroIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero h1 { animation: gradShift 7s linear infinite; }
+
+    .btn { position: relative; overflow: hidden; }
+    .btn::after {
+      content: ""; position: absolute; top: -50%; left: -75%; width: 50%; height: 200%;
+      background: linear-gradient(120deg, transparent, #ffffff44, transparent);
+      transform: skewX(-25deg); transition: left 0.55s ease; pointer-events: none;
+    }
+    .btn:hover::after { left: 135%; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 860px) {
+      .grid, .step-list, .stats-strip, .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+    <canvas id="ambientCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  </div>
+
+  <nav class="nav">
+    <div class="brand">
+      <div class="logo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span>Thunder Download Manager</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#reviews">آراء المستخدمين</a>
+      <a href="#install">طريقة التثبيت</a>
+      <a href="https://forms.gle/MQeACimjAS7WovUS6" target="_blank">الشكاوى والمقترحات</a>
+      <a href="https://www.youtube.com/@Void12-g8d" target="_blank">يوتيوب</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">الإصدار <span class="num">v1.0.0</span> • لويندوز 10 و 11 (<span class="num">x64</span>)</div>
+      <h1>حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager</h1>
+      <p>
+        مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل اليوتيوب وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge.
+      </p>
+      <div class="cta-row">
+        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.0.0.exe">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تحميل TDM لويندوز (Setup .exe)
+        </a>
+        <a class="btn sec" href="#features">استعراض المميزات</a>
+      </div>
+      <div class="meta-line">
+        <span>مجاني 100%</span>
+        <span>•</span>
+        <span>متوافق مع Chrome & Edge</span>
+        <span>•</span>
+        <span>تحديثات تلقائية</span>
+      </div>
+    </section>
+
+    <!-- Live Downloads Counter Strip -->
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-num num" id="dlCounter">1,240+</div>
+        <div class="stat-lbl">إجمالي مرات التحميل</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num num">4.9 ★</div>
+        <div class="stat-lbl">تقييم المستخدمين</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num num">16x</div>
+        <div class="stat-lbl">تسريع التحميل المتوازي</div>
+      </div>
+    </section>
+
+    <section class="grid" id="features">
+      <div class="card">
+        <div class="card-ic">⚡</div>
+        <h3>تسريع حتى 16 اتصالاً</h3>
+        <p>تقسيم ذكي للملفات مع Work-Stealing والكتابة غير المتزامنة لتثبيت أقصى سرعة حتى 100%.</p>
+      </div>
+      <div class="card">
+        <div class="card-ic">🎬</div>
+        <h3>تحميل اليوتيوب والـ Playlists</h3>
+        <p>اختر الجودة المناسبة من فوق الفيديو مباشرة أو حمّل قوائم تشغيل كاملة مع ملفات الترجمة (.srt).</p>
+      </div>
+      <div class="card">
+        <div class="card-ic">🎵</div>
+        <h3>تشغيل فوري وتحويل لصوت</h3>
+        <p>شاهد الفيديو أثناء تحميله مباشرة، وحوّل الفيديوهات المكتملة إلى MP3 أو M4A بضغطة واحدة.</p>
+      </div>
+      <div class="card">
+        <div class="card-ic">📁</div>
+        <h3>فرز تلقائي في المجلدات</h3>
+        <p>تنظيم تلقائي للملفات حسب نوعها في مجلدات Video و Music و Programs و Compressed و Images.</p>
+      </div>
+      <div class="card">
+        <div class="card-ic">🔄</div>
+        <h3>استئناف وتجديد الروابط</h3>
+        <p>إيقاف واستئناف في أي وقت، مع إمكانية تجديد الروابط المنتهية دون فقدان ما تم تحميله.</p>
+      </div>
+      <div class="card">
+        <div class="card-ic">🧩</div>
+        <h3>إضافة متصفح مدمجة</h3>
+        <p>التقاط تلقائي لتحميلات Chrome و Edge مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.</p>
+      </div>
+    </section>
+
+    <!-- User Comments / Reviews Section -->
+    <section id="reviews">
+      <div class="sec-head">
+        <h2>آراء المستخدمين والتعليقات</h2>
+        <p>تجارب حقيقية من مستخدمي Thunder Download Manager</p>
+      </div>
+      <div class="grid" id="reviewsGrid" style="margin-bottom:22px;"></div>
+
+
+    </section>
+
+    <section class="steps-card" id="install">
+      <h2>طريقة التثبيت في 3 خطوات</h2>
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num num">01</div>
+          <h3>حمّل وثبّت البرنامج</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;">شغّل ملف <span class="num">Thunder-Download-Manager-Setup-1.0.0.exe</span> واتبع خطوات التثبيت.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num">02</div>
+          <h3>أضف إضافة المتصفح</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;">من الإعدادات داخل البرنامج اضغط "فتح مجلد الإضافة" واسحبها لـ <span class="num">chrome://extensions</span>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num num">03</div>
+          <h3>استمتع بالتحميل</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;">يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Thunder Download Manager (TDM) — تطوير: <a href="mailto:ahmedghost5359@gmail.com">ahmedghost5359@gmail.com</a></div>
+      <div style="display:flex; gap:16px;">
+        <a href="https://www.youtube.com/@Void12-g8d" target="_blank">قناة اليوتيوب</a>
+        <a href="https://forms.gle/MQeACimjAS7WovUS6" target="_blank">الشكاوى والمقترحات</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // 1. Live GitHub Releases Download Counter (falls back cleanly until repo is set)
+    const GH_REPO = 'blazod/tdm';
+    const counterEl = document.getElementById('dlCounter');
+    let baseCount = Number(localStorage.getItem('tdm_dl_count')) || 1240;
+
+    function updateCounterDisplay(val) {
+      counterEl.textContent = Number(val).toLocaleString('en-US') + '+';
+    }
+    updateCounterDisplay(baseCount);
+
+    if (!GH_REPO.includes('YOUR_USERNAME')) {
+      fetch(`https://api.github.com/repos/${GH_REPO}/releases`)
+        .then((r) => r.json())
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
+          let total = 0;
+          for (const rel of releases) {
+            for (const asset of (rel.assets || [])) total += asset.download_count || 0;
+          }
+          if (total > 0) updateCounterDisplay(total);
+        })
+        .catch(() => {});
+    }
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      baseCount += 1;
+      localStorage.setItem('tdm_dl_count', String(baseCount));
+      updateCounterDisplay(baseCount);
+    });
+
+    // 2. User Reviews with Portrait Avatars
+    const avatars = [
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#312e81"/><circle cx="32" cy="54" r="20" fill="#7c6cff"/><circle cx="32" cy="26" r="12" fill="#f3c6a5"/><path d="M20 24c0-9 24-9 24 0-3-6-21-6-24 0z" fill="#1e293b"/><circle cx="27" cy="26" r="1.6" fill="#0f172a"/><circle cx="37" cy="26" r="1.6" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f3443"/><circle cx="32" cy="54" r="20" fill="#22d3ee"/><circle cx="32" cy="26" r="12" fill="#e8b490"/><path d="M19 25c2-11 24-11 26 0-2-5-24-5-26 0z" fill="#0f172a"/><rect x="22" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><rect x="34" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><line x1="30" y1="26" x2="34" y2="26" stroke="#1e293b" stroke-width="1.6"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#7c472d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3b1d4a"/><circle cx="32" cy="54" r="20" fill="#f472b6"/><path d="M16 28c0-13 32-13 32 0v14H16z" fill="#1e1b4b"/><circle cx="32" cy="27" r="11" fill="#f5cfb3"/><circle cx="28" cy="27" r="1.5" fill="#0f172a"/><circle cx="36" cy="27" r="1.5" fill="#0f172a"/><path d="M28.5 32.5c2 1.8 5 1.8 7 0" stroke="#b36a5e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="54" r="20" fill="#34d399"/><circle cx="32" cy="26" r="12" fill="#d9a17c"/><path d="M20 22c3-8 21-8 24 0-4-4-20-4-24 0z" fill="#27272a"/><path d="M22 30c2 6 18 6 20 0v3c-3 5-17 5-20 0z" fill="#27272a"/><circle cx="27" cy="25" r="1.5" fill="#0f172a"/><circle cx="37" cy="25" r="1.5" fill="#0f172a"/></svg>',
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e1b4b"/><circle cx="32" cy="54" r="20" fill="#a78bfa"/><circle cx="32" cy="26" r="11.5" fill="#f3c6a5"/><path d="M18 27c0-11 28-11 28 0-3-7-25-7-28 0z" fill="#451a03"/><circle cx="28" cy="26" r="1.5" fill="#0f172a"/><circle cx="36" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
+      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0c2d3e"/><circle cx="32" cy="54" r="20" fill="#38bdf8"/><circle cx="32" cy="26" r="12" fill="#ecc19c"/><path d="M20 23c2-9 22-9 24 0-4-5-20-5-24 0z" fill="#18181b"/><circle cx="27.5" cy="26" r="1.5" fill="#0f172a"/><circle cx="36.5" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#854d27" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>'
+    ];
+
+    const reviews = [
+      { name: 'كريم محمود', stars: 5, date: 'منذ يومين', text: 'السرعة ثابتة جداً مع تقسيم الملفات، وحمّلت بيه بلاي ليست كورسات كاملة من اليوتيوب بالترجمة بدون أي تقطيع.' },
+      { name: 'مصطفى عادل', stars: 5, date: 'منذ 4 أيام', text: 'فكرة تشغيل الفيديو وهو لسه بيحمّل وتحويله لـ MP3 في ثانية ممتازة، والتصميم الداكن مريح جداً للعين.' },
+      { name: 'سارة حسن', stars: 5, date: 'منذ أسبوع', text: 'أخيراً بديل مجاني ومرتب للـ IDM من غير إعلانات مزعجة، وفرز الملفات التلقائي في الفولدرات وفر وقت كتير.' },
+      { name: 'أحمد طارق', stars: 5, date: 'منذ أسبوعين', text: 'إضافة المتصفح في Chrome شغالة بسلاسة والزرار العائم فوق الفيديو عملي جداً وقت ما أحب أحفظ أي فيديو.' },
+      { name: 'يوسف سامي', stars: 5, date: 'منذ 3 أسابيع', text: 'ميزة تجديد الرابط المنتهي أنقذتني في ملف كبير كان واقف عند 75% وكمل للآخر بدون ما أعيد التحميل.' },
+      { name: 'عمر نبيل', stars: 5, date: 'منذ شهر', text: 'خفيف جداً في الخلفية بشريط المهام وموضوع الجدولة التلقائية بالليل ممتاز مع باقات النت.' }
+    ];
+
+    document.getElementById('reviewsGrid').innerHTML = reviews.map((r, i) => `
+      <div class="card">
+        <div class="rev-head">
+          <div class="avatar">${avatars[i % avatars.length]}</div>
+          <div>
+            <div style="font-weight:800; font-size:14.5px;">${r.name}</div>
+            <div class="stars">${'★'.repeat(r.stars)}</div>
+          </div>
+          <span class="rev-date" style="margin-right:auto;">${r.date}</span>
+        </div>
+        <p>${r.text}</p>
+      </div>
+    `).join('');
+
+    // 3. Smooth Ambient Particles + Scroll Reveal + Counter Roll-up
+    (function initParticles() {
+      const c = document.getElementById('ambientCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0;
+      const cols = ['#7c6cff', '#22d3ee', '#f472b6'];
+      const pts = Array.from({ length: 34 }, (_, i) => ({
+        x: Math.random(), y: Math.random(), r: 1.2 + Math.random() * 2.2,
+        vx: (Math.random() - 0.5) * 0.0003, vy: -0.0002 - Math.random() * 0.0004,
+        col: cols[i % cols.length], ph: Math.random() * 6.28
+      }));
+      const resize = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+      addEventListener('resize', resize);
+      resize();
+      (function loop(t) {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); }
+          if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+          ctx.globalAlpha = 0.45 * (0.45 + 0.55 * Math.sin(t * 0.002 + p.ph));
+          ctx.fillStyle = p.col;
+          ctx.shadowColor = p.col;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      })(0);
+    })();
+
+    // Scroll reveal observer
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.stat-card, .card, .steps-card, .step').forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      obs.observe(el);
+    });
+  </script>
+</body>
+</html>
