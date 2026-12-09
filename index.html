@@ -4,17 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thunder Download Manager (TDM) — Free Fast Windows Download Manager | مدير التحميلات</title>
-  <meta name="description" content="Free, lightweight Windows download manager with up to 16x multi-connection acceleration, Chrome & Edge extension, speed limiter, and 6 languages. مدير تحميلات مجاني وسريع للويندوز." />
+  <meta name="description" content="Free, lightweight Windows download manager with up to 16x multi-connection acceleration, Chrome, Edge & Firefox extension, speed limiter, and 6 languages. مدير تحميلات مجاني وسريع للويندوز." />
   <meta property="og:title" content="Thunder Download Manager (TDM) — Free Fast Windows Download Manager" />
-  <meta property="og:description" content="Free, ad-free Windows download manager with 16x multi-connection speed, Chrome & Edge browser integration, token-bucket speed limiter, and 6 languages." />
+  <meta property="og:description" content="Free, ad-free Windows download manager with 16x multi-connection speed, Chrome, Edge & Firefox browser integration, token-bucket speed limiter, and 6 languages." />
   <meta property="og:url" content="https://tdm.is-a.software/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Thunder Download Manager" />
+  <link rel="canonical" href="https://tdm.is-a.software/" />
   <link rel="icon" type="image/png" href="https://tdm.is-a.software/icon.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Thunder Download Manager","url":"https://tdm.is-a.software/"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070a12;
@@ -36,7 +37,15 @@
       scroll-behavior: smooth;
       overflow-x: hidden;
     }
-    .num { font-family: 'Outfit', 'Cairo', sans-serif; font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
+    html[dir="ltr"] body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] .brand, html[dir="ltr"] .stat-num {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .num { font-family: 'Plus Jakarta Sans', 'Inter', 'Cairo', sans-serif; font-variant-numeric: tabular-nums; direction: ltr; display: inline-block; }
 
     .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     .orb { position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.34; }
@@ -52,18 +61,29 @@
       background: #0c1020e6; backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--bd);
       padding: 14px 28px;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 16px; }
     .logo {
       width: 36px; height: 36px; border-radius: 11px;
       background: linear-gradient(135deg, var(--a), var(--b), var(--c));
-      display: grid; place-items: center; color: #fff;
+      display: grid; place-items: center; color: #fff; flex-shrink: 0;
       box-shadow: 0 4px 16px #7c6cff55;
     }
-    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-right { display: flex; align-items: center; gap: 18px; }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
     .nav-links a { color: var(--m); text-decoration: none; font-weight: 700; font-size: 14px; transition: color .2s; }
     .nav-links a:hover { color: var(--t); }
+
+    .lang-select {
+      appearance: none; -webkit-appearance: none;
+      background: #ffffff12; color: var(--t);
+      border: 1px solid var(--bd); border-radius: 12px;
+      padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; outline: none; transition: border-color .2s, background .2s;
+    }
+    .lang-select:hover, .lang-select:focus { border-color: var(--b); background: #ffffff1a; }
+    .lang-select option { background: #0c1020; color: var(--t); }
 
     .wrap { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 54px 22px 80px; }
 
@@ -100,7 +120,6 @@
 
     .meta-line { font-size: 12.5px; color: var(--m); display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
-    /* Stats Counter Strip */
     .stats-strip {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
       margin-bottom: 52px;
@@ -146,6 +165,38 @@
     .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }
     .card p { font-size: 13.5px; color: var(--m); line-height: 1.7; }
 
+    /* Latest News from Blogger */
+    .news-card {
+      display: flex; flex-direction: column; overflow: hidden; padding: 0;
+    }
+    .news-img {
+      width: 100%; height: 170px; object-fit: cover; display: block;
+      background: linear-gradient(135deg, #161b33, #0b1020);
+      border-bottom: 1px solid var(--bd);
+    }
+    .news-body {
+      padding: 20px; display: flex; flex-direction: column; flex: 1; gap: 10px;
+    }
+    .news-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11.5px; color: var(--m);
+    }
+    .news-tag {
+      padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 11px;
+      background: #7c6cff26; color: var(--b); border: 1px solid #7c6cff44;
+    }
+    .news-tag.feature { background: #22d3ee22; color: var(--b); border-color: #22d3ee44; }
+    .news-tag.update { background: #34d39922; color: var(--ok); border-color: #34d39944; }
+    .news-tag.alert { background: #fbbf2422; color: var(--warn); border-color: #fbbf2444; }
+    .news-title { font-size: 16px; font-weight: 800; color: var(--t); line-height: 1.45; }
+    .news-excerpt { font-size: 13px; color: var(--m); line-height: 1.65; flex: 1; }
+    .news-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--b); text-decoration: none; font-size: 13px; font-weight: 800;
+      margin-top: 4px;
+    }
+    .news-link:hover { text-decoration: underline; }
+
     /* Reviews & Comments */
     .rev-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
     .avatar {
@@ -155,24 +206,6 @@
     }
     .stars { color: var(--warn); font-size: 13px; letter-spacing: 1px; }
     .rev-date { font-size: 11.5px; color: var(--m); }
-
-    .comment-form {
-      background: var(--gl); backdrop-filter: blur(14px);
-      border: 1px solid var(--bd); border-radius: 22px; padding: 24px;
-      margin-bottom: 56px;
-    }
-    .comment-form h3 { font-size: 17px; font-weight: 800; margin-bottom: 14px; }
-    .form-row { display: grid; grid-template-columns: 1fr 200px; gap: 12px; margin-bottom: 12px; }
-    .in {
-      width: 100%; padding: 11px 14px; border-radius: 14px;
-      border: 1px solid var(--bd); background: #0000004d; color: var(--t);
-      font-family: inherit; font-size: 13.5px; outline: none;
-    }
-    .in:focus { border-color: var(--b); box-shadow: 0 0 0 3px #22d3ee33; }
-    .star-pick { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--bd); background: #0000004d; justify-content: center; }
-    .star-pick button { background: none; border: none; font-size: 18px; cursor: pointer; color: #475569; transition: transform .15s; }
-    .star-pick button.on { color: var(--warn); }
-    .star-pick button:hover { transform: scale(1.2); }
 
     .steps-card {
       background: var(--gl); border: 1px solid var(--bd); border-radius: 22px; padding: 28px;
@@ -221,8 +254,9 @@
     .reveal.in { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 860px) {
-      .grid, .step-list, .stats-strip, .form-row { grid-template-columns: 1fr; }
+      .grid, .step-list, .stats-strip { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .nav { padding: 12px 16px; }
     }
   </style>
 </head>
@@ -241,52 +275,62 @@
       </div>
       <span>Thunder Download Manager</span>
     </div>
-    <div class="nav-links">
-      <a href="#features">المميزات</a>
-      <a href="#reviews">آراء المستخدمين</a>
-      <a href="#install">طريقة التثبيت</a>
-      <a href="https://tally.so/r/Vp0Pgg" target="_blank">الشكاوى والمقترحات</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#news" data-i18n="navNews">آخر الأخبار</a>
+        <a href="#reviews" data-i18n="navReviews">آراء المستخدمين</a>
+        <a href="#install" data-i18n="navInstall">طريقة التثبيت</a>
+        <a href="https://tally.so/r/Vp0Pgg" target="_blank" rel="noopener noreferrer" data-i18n="navFeedback">الشكاوى والمقترحات</a>
+      </div>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="tr">Türkçe</option>
+      </select>
     </div>
   </nav>
 
   <main class="wrap">
     <section class="hero">
-      <div class="badge">الإصدار <span class="num"><span id="verBadge">v1.1.4</span></span> • لويندوز 10 و 11 (<span class="num">x64</span>)</div>
-      <h1>حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager</h1>
-      <p>
-        مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل اليوتيوب وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge، مع واجهة تدعم 6 لغات عالمية.
+      <div class="badge"><span data-i18n="badgeVer">الإصدار</span> <span class="num"><span id="verBadge">v1.1.5</span></span> • <span data-i18n="badgeOs">لويندوز 10 و 11</span> (<span class="num">x64</span>)</div>
+      <h1 data-i18n="heroTitle">حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager</h1>
+      <p data-i18n="heroSub">
+        مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل الفيديو وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge و Firefox، مع واجهة تدعم 6 لغات عالمية.
       </p>
       <div class="cta-row">
-        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.1.4.exe">
+        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.1.5.exe">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          تحميل TDM لويندوز (Setup .exe)
+          <span data-i18n="ctaDownload">تحميل TDM لويندوز (Setup .exe)</span>
         </a>
-        <a class="btn sec" href="#features">استعراض المميزات</a>
+        <a class="btn sec" href="#features" data-i18n="ctaFeatures">استعراض المميزات</a>
       </div>
       <div class="meta-line">
-        <span>مجاني 100%</span>
+        <span data-i18n="metaFree">مجاني 100%</span>
         <span>•</span>
-        <span>يدعم 6 لغات (AR / EN / DE / FR / ES / TR)</span>
+        <span data-i18n="metaLangs">يدعم 6 لغات (AR / EN / DE / FR / ES / TR)</span>
         <span>•</span>
-        <span>متوافق مع Chrome & Edge</span>
+        <span data-i18n="metaBrowsers">متوافق مع Chrome &amp; Edge &amp; Firefox</span>
         <span>•</span>
-        <span>تحديثات تلقائية</span>
+        <span data-i18n="metaAuto">تحديثات تلقائية</span>
       </div>
     </section>
 
-    <!-- Live Downloads Counter Strip -->
     <section class="stats-strip">
       <div class="stat-card">
         <div class="stat-num num" id="dlCounter">0+</div>
-        <div class="stat-lbl">إجمالي مرات التحميل</div>
+        <div class="stat-lbl" data-i18n="statDownloads">إجمالي مرات التحميل</div>
       </div>
       <div class="stat-card">
         <div class="stat-num num">4.9 ★</div>
-        <div class="stat-lbl">تقييم المستخدمين</div>
+        <div class="stat-lbl" data-i18n="statRating">تقييم المستخدمين</div>
       </div>
       <div class="stat-card">
         <div class="stat-num num">16x</div>
-        <div class="stat-lbl">تسريع التحميل المتوازي</div>
+        <div class="stat-lbl" data-i18n="statSpeed">تسريع التحميل المتوازي</div>
       </div>
     </section>
 
@@ -295,74 +339,83 @@
         <div class="card-ic">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
-        <h3>تسريع حتى 16 اتصالاً</h3>
-        <p>تقسيم ذكي للملفات مع Work-Stealing والكتابة غير المتزامنة لتثبيت أقصى سرعة حتى 100%.</p>
+        <h3 data-i18n="f1Title">تسريع حتى 16 اتصالاً</h3>
+        <p data-i18n="f1Desc">تقسيم ذكي للملفات مع Work-Stealing والكتابة غير المتزامنة لتثبيت أقصى سرعة حتى 100%.</p>
       </div>
       <div class="card">
         <div class="card-ic" style="color:var(--c); border-color:#f472b644; background:linear-gradient(135deg,#f472b626,#7c6cff1c);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
         </div>
-        <h3>تحميل اليوتيوب والـ Playlists</h3>
-        <p>اختر الجودة المناسبة من فوق الفيديو مباشرة أو حمّل قوائم تشغيل كاملة مع ملفات الترجمة (.srt).</p>
+        <h3 data-i18n="f2Title">تحميل الفيديو والـ Playlists</h3>
+        <p data-i18n="f2Desc">اختر الجودة المناسبة من فوق الفيديو مباشرة أو حمّل قوائم تشغيل كاملة مع ملفات الترجمة (.srt).</p>
       </div>
       <div class="card">
         <div class="card-ic" style="color:var(--a); border-color:#7c6cff55;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         </div>
-        <h3>تشغيل فوري وتحويل لصوت</h3>
-        <p>شاهد الفيديو أثناء تحميله مباشرة، وحوّل الفيديوهات المكتملة إلى MP3 أو M4A بضغطة واحدة.</p>
+        <h3 data-i18n="f3Title">تشغيل فوري وتحويل لصوت</h3>
+        <p data-i18n="f3Desc">شاهد الفيديو أثناء تحميله مباشرة، وحوّل الفيديوهات المكتملة إلى MP3 أو M4A بضغطة واحدة.</p>
       </div>
       <div class="card">
         <div class="card-ic" style="color:var(--warn); border-color:#fbbf2444; background:linear-gradient(135deg,#fbbf2424,#7c6cff18);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
         </div>
-        <h3>فرز تلقائي في المجلدات</h3>
-        <p>تنظيم تلقائي للملفات حسب نوعها في مجلدات Video و Music و Programs و Compressed و Images.</p>
+        <h3 data-i18n="f4Title">فرز تلقائي في المجلدات</h3>
+        <p data-i18n="f4Desc">تنظيم تلقائي للملفات حسب نوعها في مجلدات Video و Music و Programs و Compressed و Images.</p>
       </div>
       <div class="card">
         <div class="card-ic" style="color:var(--ok); border-color:#34d39944; background:linear-gradient(135deg,#34d39924,#22d3ee18);">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </div>
-        <h3>استئناف وتجديد الروابط</h3>
-        <p>إيقاف واستئناف في أي وقت، مع إمكانية تجديد الروابط المنتهية دون فقدان ما تم تحميله.</p>
+        <h3 data-i18n="f5Title">استئناف وتجديد الروابط</h3>
+        <p data-i18n="f5Desc">إيقاف واستئناف في أي وقت، مع إمكانية تجديد الروابط المنتهية دون فقدان ما تم تحميله.</p>
       </div>
       <div class="card">
         <div class="card-ic">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
         </div>
-        <h3>إضافة متصفح مدمجة</h3>
-        <p>التقاط تلقائي لتحميلات Chrome و Edge مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.</p>
+        <h3 data-i18n="f6Title">إضافة متصفح مدمجة</h3>
+        <p data-i18n="f6Desc">التقاط تلقائي لتحميلات Chrome و Edge و Firefox مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.</p>
+      </div>
+    </section>
+
+    <!-- Latest News from Blogger -->
+    <section id="news">
+      <div class="sec-head">
+        <h2 data-i18n="newsHead">آخر الأخبار والتحديثات</h2>
+        <p data-i18n="newsSub">تابع أحدث إصدارات ومزايا Thunder Download Manager مباشرة</p>
+      </div>
+      <div class="grid" id="newsGrid">
+        <div class="card" style="grid-column:1/-1; text-align:center; color:var(--m);" data-i18n="newsLoading">جاري تحميل آخر الأخبار...</div>
       </div>
     </section>
 
     <!-- User Comments / Reviews Section -->
     <section id="reviews">
       <div class="sec-head">
-        <h2>آراء المستخدمين والتعليقات</h2>
-        <p>تجارب حقيقية من مستخدمي Thunder Download Manager</p>
+        <h2 data-i18n="revHead">آراء المستخدمين والتعليقات</h2>
+        <p data-i18n="revSub">تجارب حقيقية من مستخدمي Thunder Download Manager</p>
       </div>
-      <div class="grid" id="reviewsGrid" style="margin-bottom:22px;"></div>
-
-
+      <div class="grid" id="reviewsGrid" style="margin-bottom:44px;"></div>
     </section>
 
     <section class="steps-card" id="install">
-      <h2>طريقة التثبيت في 3 خطوات</h2>
+      <h2 data-i18n="installHead">طريقة التثبيت في 3 خطوات</h2>
       <div class="step-list">
         <div class="step">
           <div class="step-num num">01</div>
-          <h3>حمّل وثبّت البرنامج</h3>
-          <p style="font-size:13px; color:var(--m); margin-top:4px;">شغّل ملف <span class="num" id="stepExeName">Thunder-Download-Manager-Setup-1.1.4.exe</span> واتبع خطوات التثبيت.</p>
+          <h3 data-i18n="s1Title">حمّل وثبّت البرنامج</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;"><span data-i18n="s1Pre">شغّل ملف</span> <span class="num" id="stepExeName">Thunder-Download-Manager-Setup-1.1.5.exe</span> <span data-i18n="s1Post">واتبع خطوات التثبيت.</span></p>
         </div>
         <div class="step">
           <div class="step-num num">02</div>
-          <h3>أضف إضافة المتصفح</h3>
-          <p style="font-size:13px; color:var(--m); margin-top:4px;">من الإعدادات داخل البرنامج اضغط "فتح مجلد الإضافة" واسحبها لـ <span class="num">chrome://extensions</span>.</p>
+          <h3 data-i18n="s2Title">أضف إضافة المتصفح</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;" data-i18n="s2Desc">من الإعدادات داخل البرنامج اضغط "فتح مجلد الإضافة" أو ثبّتها على Edge / Chrome / Firefox.</p>
         </div>
         <div class="step">
           <div class="step-num num">03</div>
-          <h3>استمتع بالتحميل</h3>
-          <p style="font-size:13px; color:var(--m); margin-top:4px;">يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.</p>
+          <h3 data-i18n="s3Title">استمتع بالتحميل</h3>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;" data-i18n="s3Desc">يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.</p>
         </div>
       </div>
     </section>
@@ -370,13 +423,16 @@
     <footer>
       <div>© 2026 Thunder Download Manager (TDM)</div>
       <div class="foot-links">
-        <a class="foot-ic yt" href="https://www.youtube.com/watch?v=bASClmGAmwY" target="_blank" title="يوتيوب" aria-label="يوتيوب">
+        <a class="foot-ic" href="https://tdm-news.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        </a>
+        <a class="foot-ic yt" href="https://www.youtube.com/watch?v=bASClmGAmwY" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
         </a>
-        <a class="foot-ic" href="mailto:ahmedghost5359@gmail.com" title="ahmedghost5359@gmail.com" aria-label="البريد الإلكتروني">
+        <a class="foot-ic" href="mailto:ahmedghost5359@gmail.com" title="ahmedghost5359@gmail.com" aria-label="Email">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
-        <a class="foot-ic" href="https://tally.so/r/Vp0Pgg" target="_blank" title="الشكاوى والمقترحات" aria-label="الشكاوى والمقترحات">
+        <a class="foot-ic" href="https://tally.so/r/Vp0Pgg" target="_blank" rel="noopener noreferrer" title="Feedback" aria-label="Feedback">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </a>
       </div>
@@ -384,7 +440,241 @@
   </main>
 
   <script>
-    // 1. Live GitHub Releases Download Counter (falls back cleanly until repo is set)
+    // 0. 6-Language Localization (AR / EN / FR / ES / DE / TR)
+    const I18N = {
+      ar: {
+        dir: 'rtl',
+        navFeatures: 'المميزات', navNews: 'آخر الأخبار', navReviews: 'آراء المستخدمين', navInstall: 'طريقة التثبيت', navFeedback: 'الشكاوى والمقترحات',
+        badgeVer: 'الإصدار', badgeOs: 'لويندوز 10 و 11',
+        heroTitle: 'حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager',
+        heroSub: 'مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل الفيديو وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge و Firefox، مع واجهة تدعم 6 لغات عالمية.',
+        ctaDownload: 'تحميل TDM لويندوز (Setup .exe)', ctaFeatures: 'استعراض المميزات',
+        metaFree: 'مجاني 100%', metaLangs: 'يدعم 6 لغات (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'متوافق مع Chrome & Edge & Firefox', metaAuto: 'تحديثات تلقائية',
+        statDownloads: 'إجمالي مرات التحميل', statRating: 'تقييم المستخدمين', statSpeed: 'تسريع التحميل المتوازي',
+        f1Title: 'تسريع حتى 16 اتصالاً', f1Desc: 'تقسيم ذكي للملفات مع Work-Stealing والكتابة غير المتزامنة لتثبيت أقصى سرعة حتى 100%.',
+        f2Title: 'تحميل الفيديو والـ Playlists', f2Desc: 'اختر الجودة المناسبة من فوق الفيديو مباشرة أو حمّل قوائم تشغيل كاملة مع ملفات الترجمة (.srt).',
+        f3Title: 'تشغيل فوري وتحويل لصوت', f3Desc: 'شاهد الفيديو أثناء تحميله مباشرة، وحوّل الفيديوهات المكتملة إلى MP3 أو M4A بضغطة واحدة.',
+        f4Title: 'فرز تلقائي في المجلدات', f4Desc: 'تنظيم تلقائي للملفات حسب نوعها في مجلدات Video و Music و Programs و Compressed و Images.',
+        f5Title: 'استئناف وتجديد الروابط', f5Desc: 'إيقاف واستئناف في أي وقت، مع إمكانية تجديد الروابط المنتهية دون فقدان ما تم تحميله.',
+        f6Title: 'إضافة متصفح مدمجة', f6Desc: 'التقاط تلقائي لتحميلات Chrome و Edge و Firefox مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.',
+        newsHead: 'آخر الأخبار والتحديثات', newsSub: 'تابع أحدث إصدارات ومزايا Thunder Download Manager مباشرة',
+        newsLoading: 'جاري تحميل آخر الأخبار...', newsReadMore: 'اقرأ المزيد', newsAll: 'عرض كل الأخبار على المدونة',
+        revHead: 'آراء المستخدمين والتعليقات', revSub: 'تجارب حقيقية من مستخدمي Thunder Download Manager',
+        installHead: 'طريقة التثبيت في 3 خطوات',
+        s1Title: 'حمّل وثبّت البرنامج', s1Pre: 'شغّل ملف', s1Post: 'واتبع خطوات التثبيت.',
+        s2Title: 'أضف إضافة المتصفح', s2Desc: 'من الإعدادات داخل البرنامج اضغط "فتح مجلد الإضافة" أو ثبّتها على Edge / Chrome / Firefox.',
+        s3Title: 'استمتع بالتحميل', s3Desc: 'يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.'
+      },
+      en: {
+        dir: 'ltr',
+        navFeatures: 'Features', navNews: 'Latest News', navReviews: 'Reviews', navInstall: 'Install', navFeedback: 'Feedback',
+        badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
+        heroTitle: 'Download Files & Videos at Maximum Speed with Thunder Download Manager',
+        heroSub: 'Free, lightweight Windows download manager with 16x multi-connection acceleration, playlist & subtitle support, watch-while-downloading, one-click MP3 conversion, Chrome/Edge/Firefox extensions, and 6 languages.',
+        ctaDownload: 'Download TDM for Windows (.exe)', ctaFeatures: 'Explore Features',
+        metaFree: '100% Freeware', metaLangs: '6 Languages (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox Ready', metaAuto: 'Auto-Updates',
+        statDownloads: 'Total Downloads', statRating: 'User Rating', statSpeed: 'Parallel Acceleration',
+        f1Title: 'Up to 16x Acceleration', f1Desc: 'Smart chunk splitting with Work-Stealing and async disk writes to sustain full bandwidth speed.',
+        f2Title: 'Video & Playlist Capture', f2Desc: 'Pick your preferred quality directly above the video or grab full playlists with .srt subtitles.',
+        f3Title: 'Stream & Convert to Audio', f3Desc: 'Preview videos while downloading and convert completed files to MP3 or M4A in one click.',
+        f4Title: 'Auto Folder Sorting', f4Desc: 'Automatically organizes finished downloads into Video, Music, Programs, Compressed, and Images.',
+        f5Title: 'Pause, Resume & Refresh Links', f5Desc: 'Pause and resume anytime, and refresh expired download URLs without losing progress.',
+        f6Title: 'Built-in Browser Extension', f6Desc: 'Automatic interception for Chrome, Edge, and Firefox with a floating media button and quick pause.',
+        newsHead: 'Latest News & Updates', newsSub: 'Stay up to date with the newest TDM releases and announcements',
+        newsLoading: 'Loading latest news...', newsReadMore: 'Read more', newsAll: 'View all posts on the blog',
+        revHead: 'User Reviews', revSub: 'Real feedback from Thunder Download Manager users',
+        installHead: 'Install in 3 Easy Steps',
+        s1Title: 'Download & Install', s1Pre: 'Run', s1Post: 'and follow the setup wizard.',
+        s2Title: 'Add Browser Extension', s2Desc: 'Open Settings in TDM and install the companion extension for Edge, Chrome, or Firefox.',
+        s3Title: 'Enjoy Faster Downloads', s3Desc: 'TDM runs quietly in your system tray to capture downloads and media streams automatically.'
+      },
+      fr: {
+        dir: 'ltr',
+        navFeatures: 'Fonctionnalités', navNews: 'Actualités', navReviews: 'Avis', navInstall: 'Installation', navFeedback: 'Support',
+        badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
+        heroTitle: 'Téléchargez à vitesse maximale avec Thunder Download Manager',
+        heroSub: 'Gestionnaire de téléchargement gratuit et léger pour Windows avec accélération 16x, capture vidéo et playlists, conversion MP3, extensions Chrome/Edge/Firefox et interface en 6 langues.',
+        ctaDownload: 'Télécharger TDM pour Windows (.exe)', ctaFeatures: 'Voir les fonctionnalités',
+        metaFree: '100% Gratuit', metaLangs: '6 Langues (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Compatible Chrome, Edge & Firefox', metaAuto: 'Mises à jour auto',
+        statDownloads: 'Téléchargements totaux', statRating: 'Note utilisateurs', statSpeed: 'Accélération parallèle',
+        f1Title: 'Accélération jusqu’à 16x', f1Desc: 'Segmentation intelligente avec Work-Stealing et écriture asynchrone pour un débit maximal.',
+        f2Title: 'Vidéos & Playlists', f2Desc: 'Choisissez la qualité directement sur la vidéo ou téléchargez des playlists complètes avec sous-titres.',
+        f3Title: 'Lecture instantanée & MP3', f3Desc: 'Regardez la vidéo pendant le téléchargement et convertissez-la en MP3 ou M4A en un clic.',
+        f4Title: 'Tri automatique', f4Desc: 'Classe automatiquement vos fichiers dans Vidéo, Musique, Programmes, Compressés et Images.',
+        f5Title: 'Pause & Reprise', f5Desc: 'Mettez en pause, reprenez et actualisez les liens expirés sans perdre votre progression.',
+        f6Title: 'Extension navigateur', f6Desc: 'Capture automatique sur Chrome, Edge et Firefox avec bouton flottant sur les vidéos.',
+        newsHead: 'Dernières actualités', newsSub: 'Suivez les dernières nouveautés et mises à jour de TDM',
+        newsLoading: 'Chargement des actualités...', newsReadMore: 'Lire la suite', newsAll: 'Voir le blog officiel',
+        revHead: 'Avis des utilisateurs', revSub: 'Retours réels de la communauté TDM',
+        installHead: 'Installation en 3 étapes',
+        s1Title: 'Télécharger et installer', s1Pre: 'Lancez', s1Post: 'et suivez l’assistant.',
+        s2Title: 'Ajouter l’extension', s2Desc: 'Installez l’extension compagnon depuis les paramètres pour Edge, Chrome ou Firefox.',
+        s3Title: 'Profitez de la vitesse', s3Desc: 'TDM reste actif en arrière-plan pour capturer vos téléchargements automatiquement.'
+      },
+      es: {
+        dir: 'ltr',
+        navFeatures: 'Funciones', navNews: 'Noticias', navReviews: 'Opiniones', navInstall: 'Instalación', navFeedback: 'Soporte',
+        badgeVer: 'Versión', badgeOs: 'Windows 10 y 11',
+        heroTitle: 'Descarga archivos y videos a máxima velocidad con Thunder Download Manager',
+        heroSub: 'Gestor de descargas gratuito para Windows con aceleración de hasta 16 conexiones, captura de videos y listas, conversión a MP3, extensiones para Chrome/Edge/Firefox y 6 idiomas.',
+        ctaDownload: 'Descargar TDM para Windows (.exe)', ctaFeatures: 'Ver funciones',
+        metaFree: '100% Gratis', metaLangs: '6 Idiomas (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge y Firefox', metaAuto: 'Actualizaciones auto',
+        statDownloads: 'Descargas totales', statRating: 'Valoración', statSpeed: 'Aceleración paralela',
+        f1Title: 'Hasta 16 conexiones', f1Desc: 'División inteligente de archivos con Work-Stealing para aprovechar todo tu ancho de banda.',
+        f2Title: 'Videos y Playlists', f2Desc: 'Elige la calidad sobre el video o descarga listas completas con subtítulos (.srt).',
+        f3Title: 'Vista previa y MP3', f3Desc: 'Reproduce videos mientras se descargan y conviértelos a MP3 o M4A en un clic.',
+        f4Title: 'Orden automático', f4Desc: 'Organiza automáticamente tus archivos en Video, Música, Programas, Comprimidos e Imágenes.',
+        f5Title: 'Pausa y reanudación', f5Desc: 'Pausa, reanuda y actualiza enlaces caducados sin perder el progreso.',
+        f6Title: 'Extensión integrada', f6Desc: 'Captura automática en Chrome, Edge y Firefox con botón flotante sobre videos.',
+        newsHead: 'Últimas noticias', newsSub: 'Novedades y actualizaciones recientes de TDM',
+        newsLoading: 'Cargando noticias...', newsReadMore: 'Leer más', newsAll: 'Ver todas las noticias',
+        revHead: 'Opiniones de usuarios', revSub: 'Experiencias reales con Thunder Download Manager',
+        installHead: 'Instala en 3 pasos',
+        s1Title: 'Descarga e instala', s1Pre: 'Ejecuta', s1Post: 'y sigue el instalador.',
+        s2Title: 'Añade la extensión', s2Desc: 'Activa la extensión desde Ajustes para Edge, Chrome o Firefox.',
+        s3Title: 'Disfruta descargando', s3Desc: 'TDM funciona en segundo plano capturando enlaces y videos automáticamente.'
+      },
+      de: {
+        dir: 'ltr',
+        navFeatures: 'Funktionen', navNews: 'Neuigkeiten', navReviews: 'Bewertungen', navInstall: 'Installation', navFeedback: 'Feedback',
+        badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
+        heroTitle: 'Dateien & Videos mit maximaler Geschwindigkeit laden — Thunder Download Manager',
+        heroSub: 'Kostenloser Windows-Download-Manager mit bis zu 16 parallelen Verbindungen, Video- & Playlist-Capture, MP3-Konvertierung, Chrome/Edge/Firefox-Erweiterung und 6 Sprachen.',
+        ctaDownload: 'TDM für Windows laden (.exe)', ctaFeatures: 'Funktionen ansehen',
+        metaFree: '100% Kostenlos', metaLangs: '6 Sprachen (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Auto-Updates',
+        statDownloads: 'Downloads gesamt', statRating: 'Nutzerbewertung', statSpeed: 'Parallele Beschleunigung',
+        f1Title: 'Bis zu 16x schneller', f1Desc: 'Intelligentes Segmentieren mit Work-Stealing für konstant maximale Download-Geschwindigkeit.',
+        f2Title: 'Videos & Playlists', f2Desc: 'Qualität direkt am Video wählen oder komplette Playlists inkl. Untertitel (.srt) laden.',
+        f3Title: 'Sofort abspielen & MP3', f3Desc: 'Videos schon während des Downloads ansehen und per Klick in MP3 oder M4A umwandeln.',
+        f4Title: 'Auto-Sortierung', f4Desc: 'Sortiert Dateien automatisch in Video, Musik, Programme, Archive und Bilder.',
+        f5Title: 'Pause & Link-Erneuerung', f5Desc: 'Jederzeit pausieren, fortsetzen und abgelaufene Download-Links ohne Verlust erneuern.',
+        f6Title: 'Browser-Erweiterung', f6Desc: 'Automatische Übernahme in Chrome, Edge und Firefox mit schwebendem Video-Button.',
+        newsHead: 'Aktuelle News & Updates', newsSub: 'Die neuesten Releases und Ankündigungen zu TDM',
+        newsLoading: 'Lade Neuigkeiten...', newsReadMore: 'Weiterlesen', newsAll: 'Alle Beiträge im Blog',
+        revHead: 'Nutzerbewertungen', revSub: 'Echte Erfahrungen mit Thunder Download Manager',
+        installHead: 'In 3 Schritten installiert',
+        s1Title: 'Herunterladen & installieren', s1Pre: 'Starte', s1Post: 'und folge dem Setup.',
+        s2Title: 'Erweiterung hinzufügen', s2Desc: 'Installiere die Begleit-Erweiterung für Edge, Chrome oder Firefox über die Einstellungen.',
+        s3Title: 'Schneller laden', s3Desc: 'TDM läuft unauffällig im Hintergrund und erkennt Downloads automatisch.'
+      },
+      tr: {
+        dir: 'ltr',
+        navFeatures: 'Özellikler', navNews: 'Haberler', navReviews: 'Yorumlar', navInstall: 'Kurulum', navFeedback: 'Geri Bildirim',
+        badgeVer: 'Sürüm', badgeOs: 'Windows 10 & 11',
+        heroTitle: 'Thunder Download Manager ile Dosyaları ve Videoları Maksimum Hızda İndirin',
+        heroSub: '16x çoklu bağlantı hızlandırma, video ve oynatma listesi desteği, indirirken izleme, tek tıkla MP3 dönüştürme, Chrome/Edge/Firefox eklentisi ve 6 dil desteği sunan ücretsiz Windows indirme yöneticisi.',
+        ctaDownload: 'Windows için TDM İndir (.exe)', ctaFeatures: 'Özellikleri İncele',
+        metaFree: '%100 Ücretsiz', metaLangs: '6 Dil (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Otomatik Güncelleme',
+        statDownloads: 'Toplam İndirme', statRating: 'Kullanıcı Puanı', statSpeed: 'Paralel Hızlandırma',
+        f1Title: '16x Hızlandırma', f1Desc: 'Akıllı parçalama ve Work-Stealing teknolojisi ile internet hızınızı sonuna kadar kullanın.',
+        f2Title: 'Video ve Oynatma Listesi', f2Desc: 'Video üzerinden kalite seçin veya altyazılı (.srt) tüm oynatma listesini indirin.',
+        f3Title: 'Anında İzle ve MP3 Yap', f3Desc: 'Videoyu inerken izleyin ve tek tıkla MP3 veya M4A ses dosyasına dönüştürün.',
+        f4Title: 'Otomatik Klasörleme', f4Desc: 'Dosyaları Video, Müzik, Programlar, Sıkıştırılmış ve Resimler klasörlerine otomatik ayırır.',
+        f5Title: 'Duraklat ve Bağlantı Yenile', f5Desc: 'İstediğiniz zaman duraklatın ve süresi dolan bağlantıları veri kaybetmeden yenileyin.',
+        f6Title: 'Tarayıcı Eklentisi', f6Desc: 'Chrome, Edge ve Firefox için otomatik indirme yakalama ve video üstü hızlı indirme butonu.',
+        newsHead: 'Son Haberler ve Güncellemeler', newsSub: 'En yeni TDM sürümlerini ve duyurularını takip edin',
+        newsLoading: 'Haberler yükleniyor...', newsReadMore: 'Devamını oku', newsAll: 'Blogdaki tüm yazılar',
+        revHead: 'Kullanıcı Yorumları', revSub: 'TDM kullanıcılarından gerçek deneyimler',
+        installHead: '3 Adımda Kurulum',
+        s1Title: 'İndirin ve Kurun', s1Pre: 'Çalıştırın:', s1Post: 've kurulumu tamamlayın.',
+        s2Title: 'Tarayıcı Eklentisini Ekleyin', s2Desc: 'Ayarlar bölümünden Edge, Chrome veya Firefox eklentisini kurun.',
+        s3Title: 'Hızın Tadını Çıkarın', s3Desc: 'TDM sistem tepsisinde sessizce çalışır ve indirmelerinizi otomatik yakalar.'
+      }
+    };
+
+    const REVIEWS_BY_LANG = {
+      ar: [
+        { name: 'كريم محمود', stars: 5, date: 'منذ يومين', text: 'السرعة ثابتة جداً مع تقسيم الملفات، وحمّلت بيه بلاي ليست كورسات كاملة بدون أي تقطيع.' },
+        { name: 'مصطفى عادل', stars: 5, date: 'منذ 4 أيام', text: 'فكرة تشغيل الفيديو وهو لسه بيحمّل وتحويله لـ MP3 في ثانية ممتازة، والتصميم الداكن مريح جداً.' },
+        { name: 'سارة حسن', stars: 5, date: 'منذ أسبوع', text: 'أخيراً بديل مجاني ومرتب بدون إعلانات مزعجة، وفرز الملفات التلقائي في الفولدرات وفر وقت كتير.' },
+        { name: 'أحمد طارق', stars: 5, date: 'منذ أسبوعين', text: 'إضافة المتصفح شغالة بسلاسة والزرار العائم فوق الفيديو عملي جداً وقت ما أحب أحفظ أي فيديو.' },
+        { name: 'يوسف سامي', stars: 5, date: 'منذ 3 أسابيع', text: 'ميزة تجديد الرابط المنتهي أنقذتني في ملف كبير كان واقف عند 75% وكمل للآخر بدون إعادة.' },
+        { name: 'عمر نبيل', stars: 5, date: 'منذ شهر', text: 'خفيف جداً في الخلفية بشريط المهام وموضوع الجدولة التلقائية بالليل ممتاز مع باقات النت.' }
+      ],
+      en: [
+        { name: 'Karim Mahmoud', stars: 5, date: '2 days ago', text: 'Super steady speeds with 16-connection splitting. Downloaded full course playlists with subtitles smoothly.' },
+        { name: 'Mostafa Adel', stars: 5, date: '4 days ago', text: 'Watching a video while it downloads and converting to MP3 in a second is awesome. Love the dark UI.' },
+        { name: 'Sara Hassan', stars: 5, date: '1 week ago', text: 'Finally a clean, free, ad-free download manager. Auto folder sorting saves me so much time.' },
+        { name: 'Ahmed Tarek', stars: 5, date: '2 weeks ago', text: 'The browser extension works seamlessly and the floating video button is super handy.' },
+        { name: 'Youssef Samy', stars: 5, date: '3 weeks ago', text: 'Refreshing expired links saved a huge download stuck at 75% without starting over.' },
+        { name: 'Omar Nabil', stars: 5, date: '1 month ago', text: 'Very lightweight in the system tray, and scheduled night downloads are super reliable.' }
+      ]
+    };
+
+    let currentLang = 'ar';
+    let cachedNewsPosts = null;
+
+    function detectInitialLang() {
+      const saved = localStorage.getItem('tdm_site_lang');
+      if (saved && I18N[saved]) return saved;
+      const nav = (navigator.language || 'ar').slice(0, 2).toLowerCase();
+      if (I18N[nav]) return nav;
+      return 'en';
+    }
+
+    function renderReviews() {
+      const avatars = [
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#312e81"/><circle cx="32" cy="54" r="20" fill="#7c6cff"/><circle cx="32" cy="26" r="12" fill="#f3c6a5"/><path d="M20 24c0-9 24-9 24 0-3-6-21-6-24 0z" fill="#1e293b"/><circle cx="27" cy="26" r="1.6" fill="#0f172a"/><circle cx="37" cy="26" r="1.6" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f3443"/><circle cx="32" cy="54" r="20" fill="#22d3ee"/><circle cx="32" cy="26" r="12" fill="#e8b490"/><path d="M19 25c2-11 24-11 26 0-2-5-24-5-26 0z" fill="#0f172a"/><rect x="22" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><rect x="34" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><line x1="30" y1="26" x2="34" y2="26" stroke="#1e293b" stroke-width="1.6"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#7c472d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3b1d4a"/><circle cx="32" cy="54" r="20" fill="#f472b6"/><path d="M16 28c0-13 32-13 32 0v14H16z" fill="#1e1b4b"/><circle cx="32" cy="27" r="11" fill="#f5cfb3"/><circle cx="28" cy="27" r="1.5" fill="#0f172a"/><circle cx="36" cy="27" r="1.5" fill="#0f172a"/><path d="M28.5 32.5c2 1.8 5 1.8 7 0" stroke="#b36a5e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="54" r="20" fill="#34d399"/><circle cx="32" cy="26" r="12" fill="#d9a17c"/><path d="M20 22c3-8 21-8 24 0-4-4-20-4-24 0z" fill="#27272a"/><path d="M22 30c2 6 18 6 20 0v3c-3 5-17 5-20 0z" fill="#27272a"/><circle cx="27" cy="25" r="1.5" fill="#0f172a"/><circle cx="37" cy="25" r="1.5" fill="#0f172a"/></svg>',
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e1b4b"/><circle cx="32" cy="54" r="20" fill="#a78bfa"/><circle cx="32" cy="26" r="11.5" fill="#f3c6a5"/><path d="M18 27c0-11 28-11 28 0-3-7-25-7-28 0z" fill="#451a03"/><circle cx="28" cy="26" r="1.5" fill="#0f172a"/><circle cx="36" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
+        '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0c2d3e"/><circle cx="32" cy="54" r="20" fill="#38bdf8"/><circle cx="32" cy="26" r="12" fill="#ecc19c"/><path d="M20 23c2-9 22-9 24 0-4-5-20-5-24 0z" fill="#18181b"/><circle cx="27.5" cy="26" r="1.5" fill="#0f172a"/><circle cx="36.5" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#854d27" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>'
+      ];
+      const list = currentLang === 'ar' ? REVIEWS_BY_LANG.ar : REVIEWS_BY_LANG.en;
+      const grid = document.getElementById('reviewsGrid');
+      const marginKey = currentLang === 'ar' ? 'marginRight' : 'marginLeft';
+      const nodes = list.map((r, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const head = document.createElement('div');
+        head.className = 'rev-head';
+        const av = document.createElement('div');
+        av.className = 'avatar';
+        av.innerHTML = avatars[i % avatars.length];
+        const info = document.createElement('div');
+        const nm = document.createElement('div');
+        nm.style.cssText = 'font-weight:800;font-size:14.5px;';
+        nm.textContent = r.name;
+        const st = document.createElement('div');
+        st.className = 'stars';
+        st.textContent = '★'.repeat(r.stars);
+        info.append(nm, st);
+        const dt = document.createElement('span');
+        dt.className = 'rev-date';
+        dt.style[marginKey] = 'auto';
+        dt.textContent = r.date;
+        head.append(av, info, dt);
+        const p = document.createElement('p');
+        p.textContent = r.text;
+        card.append(head, p);
+        return card;
+      });
+      grid.replaceChildren(...nodes);
+    }
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.ar;
+      currentLang = I18N[lang] ? lang : 'ar';
+      localStorage.setItem('tdm_site_lang', currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+      const sel = document.getElementById('langSelect');
+      if (sel) sel.value = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderReviews();
+      if (cachedNewsPosts) renderNewsCards(cachedNewsPosts);
+    }
+
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      applyLang(e.target.value);
+    });
+
+    // 1. Live GitHub Releases Download Counter
     const GH_REPO = 'blazod/tdm';
     const counterEl = document.getElementById('dlCounter');
     let baseCount = 0;
@@ -430,40 +720,115 @@
       updateCounterDisplay(baseCount);
     });
 
-    // 2. User Reviews with Portrait Avatars
-    const avatars = [
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#312e81"/><circle cx="32" cy="54" r="20" fill="#7c6cff"/><circle cx="32" cy="26" r="12" fill="#f3c6a5"/><path d="M20 24c0-9 24-9 24 0-3-6-21-6-24 0z" fill="#1e293b"/><circle cx="27" cy="26" r="1.6" fill="#0f172a"/><circle cx="37" cy="26" r="1.6" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0f3443"/><circle cx="32" cy="54" r="20" fill="#22d3ee"/><circle cx="32" cy="26" r="12" fill="#e8b490"/><path d="M19 25c2-11 24-11 26 0-2-5-24-5-26 0z" fill="#0f172a"/><rect x="22" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><rect x="34" y="23" width="8" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.6"/><line x1="30" y1="26" x2="34" y2="26" stroke="#1e293b" stroke-width="1.6"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#7c472d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3b1d4a"/><circle cx="32" cy="54" r="20" fill="#f472b6"/><path d="M16 28c0-13 32-13 32 0v14H16z" fill="#1e1b4b"/><circle cx="32" cy="27" r="11" fill="#f5cfb3"/><circle cx="28" cy="27" r="1.5" fill="#0f172a"/><circle cx="36" cy="27" r="1.5" fill="#0f172a"/><path d="M28.5 32.5c2 1.8 5 1.8 7 0" stroke="#b36a5e" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e293b"/><circle cx="32" cy="54" r="20" fill="#34d399"/><circle cx="32" cy="26" r="12" fill="#d9a17c"/><path d="M20 22c3-8 21-8 24 0-4-4-20-4-24 0z" fill="#27272a"/><path d="M22 30c2 6 18 6 20 0v3c-3 5-17 5-20 0z" fill="#27272a"/><circle cx="27" cy="25" r="1.5" fill="#0f172a"/><circle cx="37" cy="25" r="1.5" fill="#0f172a"/></svg>',
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#1e1b4b"/><circle cx="32" cy="54" r="20" fill="#a78bfa"/><circle cx="32" cy="26" r="11.5" fill="#f3c6a5"/><path d="M18 27c0-11 28-11 28 0-3-7-25-7-28 0z" fill="#451a03"/><circle cx="28" cy="26" r="1.5" fill="#0f172a"/><circle cx="36" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 2 5.5 2 8 0" stroke="#9a5b3c" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
-      '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#0c2d3e"/><circle cx="32" cy="54" r="20" fill="#38bdf8"/><circle cx="32" cy="26" r="12" fill="#ecc19c"/><path d="M20 23c2-9 22-9 24 0-4-5-20-5-24 0z" fill="#18181b"/><circle cx="27.5" cy="26" r="1.5" fill="#0f172a"/><circle cx="36.5" cy="26" r="1.5" fill="#0f172a"/><path d="M28 32c2.5 1.8 5.5 1.8 8 0" stroke="#854d27" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>'
-    ];
+    // 2. Latest News from Blogger via JSONP (no CORS issues)
+    function parseBloggerEntry(entry) {
+      const title = entry?.title?.$t || 'TDM Update';
+      const rawHtml = entry?.content?.$t || entry?.summary?.$t || '';
+      const temp = document.createElement('div');
+      temp.innerHTML = rawHtml;
+      const firstImg = temp.querySelector('img');
+      let image = entry?.media$thumbnail?.url || (firstImg ? firstImg.src : '');
+      if (image) {
+        image = image.replace(/\/s\d+(?:-c)?\//, '/s1200/');
+      }
+      const cleanText = (temp.textContent || '').replace(/\s+/g, ' ').trim();
+      const excerpt = cleanText.length > 135 ? cleanText.slice(0, 132) + '...' : cleanText;
+      const altLink = (entry?.link || []).find((l) => l.rel === 'alternate');
+      const url = altLink ? altLink.href : 'https://tdm-news.blogspot.com/';
+      const cats = (entry?.category || []).map((c) => (c.term || '').toLowerCase());
+      let type = 'news';
+      if (cats.some((c) => c.includes('feature') || c.includes('ميزة'))) type = 'feature';
+      else if (cats.some((c) => c.includes('update') || c.includes('تحديث'))) type = 'update';
+      else if (cats.some((c) => c.includes('alert') || c.includes('تنبيه'))) type = 'alert';
+      const dateStr = entry?.published?.$t ? new Date(entry.published.$t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      return { title, excerpt, image, url, type, dateStr };
+    }
 
-    const reviews = [
-      { name: 'كريم محمود', stars: 5, date: 'منذ يومين', text: 'السرعة ثابتة جداً مع تقسيم الملفات، وحمّلت بيه بلاي ليست كورسات كاملة من اليوتيوب بالترجمة بدون أي تقطيع.' },
-      { name: 'مصطفى عادل', stars: 5, date: 'منذ 4 أيام', text: 'فكرة تشغيل الفيديو وهو لسه بيحمّل وتحويله لـ MP3 في ثانية ممتازة، والتصميم الداكن مريح جداً للعين.' },
-      { name: 'سارة حسن', stars: 5, date: 'منذ أسبوع', text: 'أخيراً بديل مجاني ومرتب للـ IDM من غير إعلانات مزعجة، وفرز الملفات التلقائي في الفولدرات وفر وقت كتير.' },
-      { name: 'أحمد طارق', stars: 5, date: 'منذ أسبوعين', text: 'إضافة المتصفح في Chrome شغالة بسلاسة والزرار العائم فوق الفيديو عملي جداً وقت ما أحب أحفظ أي فيديو.' },
-      { name: 'يوسف سامي', stars: 5, date: 'منذ 3 أسابيع', text: 'ميزة تجديد الرابط المنتهي أنقذتني في ملف كبير كان واقف عند 75% وكمل للآخر بدون ما أعيد التحميل.' },
-      { name: 'عمر نبيل', stars: 5, date: 'منذ شهر', text: 'خفيف جداً في الخلفية بشريط المهام وموضوع الجدولة التلقائية بالليل ممتاز مع باقات النت.' }
-    ];
+    function renderNewsCards(posts) {
+      const dict = I18N[currentLang] || I18N.ar;
+      const grid = document.getElementById('newsGrid');
+      if (!posts || !posts.length) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.cssText = 'grid-column:1/-1; text-align:center;';
+        const a = document.createElement('a');
+        a.className = 'news-link';
+        a.href = 'https://tdm-news.blogspot.com/';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = dict.newsAll;
+        card.appendChild(a);
+        grid.replaceChildren(card);
+        return;
+      }
 
-    document.getElementById('reviewsGrid').innerHTML = reviews.map((r, i) => `
-      <div class="card">
-        <div class="rev-head">
-          <div class="avatar">${avatars[i % avatars.length]}</div>
-          <div>
-            <div style="font-weight:800; font-size:14.5px;">${r.name}</div>
-            <div class="stars">${'★'.repeat(r.stars)}</div>
-          </div>
-          <span class="rev-date" style="margin-right:auto;">${r.date}</span>
-        </div>
-        <p>${r.text}</p>
-      </div>
-    `).join('');
+      const nodes = posts.map((post) => {
+        const card = document.createElement('article');
+        card.className = 'card news-card';
+        if (post.image) {
+          const img = document.createElement('img');
+          img.className = 'news-img';
+          img.src = post.image;
+          img.alt = post.title;
+          img.loading = 'lazy';
+          card.appendChild(img);
+        }
+        const body = document.createElement('div');
+        body.className = 'news-body';
 
-    // 3. Smooth Ambient Particles + Scroll Reveal + Counter Roll-up
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+        const tag = document.createElement('span');
+        tag.className = 'news-tag ' + post.type;
+        tag.textContent = post.type.toUpperCase();
+        const dt = document.createElement('span');
+        dt.className = 'num';
+        dt.textContent = post.dateStr;
+        meta.append(tag, dt);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'news-title';
+        h3.textContent = post.title;
+
+        const p = document.createElement('p');
+        p.className = 'news-excerpt';
+        p.textContent = post.excerpt;
+
+        const a = document.createElement('a');
+        a.className = 'news-link';
+        a.href = post.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = dict.newsReadMore + ' →';
+
+        body.append(meta, h3, p, a);
+        card.appendChild(body);
+        return card;
+      });
+      grid.replaceChildren(...nodes);
+    }
+
+    window.tdmOnBloggerNews = function (json) {
+      const entries = json?.feed?.entry || [];
+      cachedNewsPosts = entries.slice(0, 3).map(parseBloggerEntry);
+      renderNewsCards(cachedNewsPosts);
+    };
+
+    (function loadBloggerNews() {
+      const s = document.createElement('script');
+      s.src = 'https://tdm-news.blogspot.com/feeds/posts/default?alt=json-in-script&max-results=3&callback=tdmOnBloggerNews';
+      s.async = true;
+      s.onerror = () => renderNewsCards([]);
+      document.body.appendChild(s);
+      setTimeout(() => {
+        if (cachedNewsPosts === null) renderNewsCards([]);
+      }, 6000);
+    })();
+
+    // Initialize language
+    applyLang(detectInitialLang());
+
+    // 3. Smooth Ambient Particles + Scroll Reveal
     (function initParticles() {
       const c = document.getElementById('ambientCanvas');
       if (!c) return;
@@ -496,7 +861,6 @@
       })(0);
     })();
 
-    // Scroll reveal observer
     const obs = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) { en.target.classList.add('in'); obs.unobserve(en.target); }
