@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Thunder Download Manager" />
   <link rel="canonical" href="https://tdm.is-a.software/" />
   <link rel="icon" type="image/png" href="https://tdm.is-a.software/icon.png" />
-  <script type="application/ld+json">{ "@context": "https://schema.org","@type": "WebSite","name": "Thunder Download Manager","alternateName": "TDM","url": "https://tdm.is-a.software/" }</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Thunder Download Manager","url":"https://tdm.is-a.software/"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -65,25 +65,59 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 16px; }
     .logo {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--a), var(--b), var(--c));
-      display: grid; place-items: center; color: #fff; flex-shrink: 0;
-      box-shadow: 0 4px 16px #7c6cff55;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(145deg, #161d36, #0d1224);
+      border: 1px solid #7c6cff55;
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 4px 18px #7c6cff44, inset 0 1px 0 #ffffff22;
+      position: relative;
     }
     .nav-right { display: flex; align-items: center; gap: 18px; }
     .nav-links { display: flex; gap: 18px; align-items: center; }
     .nav-links a { color: var(--m); text-decoration: none; font-weight: 700; font-size: 14px; transition: color .2s; }
     .nav-links a:hover { color: var(--t); }
 
-    .lang-select {
-      appearance: none; -webkit-appearance: none;
-      background: #ffffff12; color: var(--t);
-      border: 1px solid var(--bd); border-radius: 12px;
-      padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; outline: none; transition: border-color .2s, background .2s;
+    .lang-dd { position: relative; }
+    .lang-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #ffffff12, #ffffff08);
+      color: var(--t); border: 1px solid var(--bd); border-radius: 12px;
+      padding: 7px 12px; font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; outline: none; transition: border-color .2s, background .2s, box-shadow .2s;
     }
-    .lang-select:hover, .lang-select:focus { border-color: var(--b); background: #ffffff1a; }
-    .lang-select option { background: #0c1020; color: var(--t); }
+    .lang-btn:hover, .lang-dd.open .lang-btn {
+      border-color: var(--b); background: #ffffff1a;
+      box-shadow: 0 4px 16px #22d3ee22;
+    }
+    .lang-btn .lang-globe { color: var(--b); flex-shrink: 0; }
+    .lang-btn .lang-chev { color: var(--m); transition: transform .2s ease; flex-shrink: 0; }
+    .lang-dd.open .lang-btn .lang-chev { transform: rotate(180deg); color: var(--t); }
+    .lang-code-pill {
+      font-size: 10.5px; font-weight: 800; letter-spacing: .5px;
+      padding: 2px 6px; border-radius: 6px;
+      background: #7c6cff26; color: #c4b5fd; border: 1px solid #7c6cff44;
+      text-transform: uppercase;
+    }
+    .lang-menu {
+      position: absolute; top: calc(100% + 8px); inset-inline-end: 0;
+      min-width: 176px; padding: 6px; border-radius: 14px;
+      background: #0f1529; border: 1px solid #ffffff24;
+      box-shadow: 0 16px 40px #00000088, 0 0 0 1px #7c6cff22;
+      display: flex; flex-direction: column; gap: 3px; z-index: 80;
+      opacity: 0; transform: translateY(-6px) scale(.97); pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease;
+    }
+    .lang-dd.open .lang-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .lang-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      width: 100%; background: transparent; border: 0; border-radius: 10px;
+      padding: 8px 10px; color: var(--t); font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-align: start; transition: background .15s, color .15s;
+    }
+    .lang-opt:hover { background: #ffffff12; }
+    .lang-opt.active { background: linear-gradient(135deg, #7c6cff2e, #22d3ee1f); color: #fff; font-weight: 800; }
+    .lang-opt-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--m); font-weight: 700; }
+    .lang-opt.active .lang-opt-meta { color: var(--b); }
 
     .wrap { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 54px 22px 80px; }
 
@@ -258,6 +292,24 @@
       .nav-links { display: none; }
       .nav { padding: 12px 16px; }
     }
+    .btn.pro {
+      background: linear-gradient(135deg, #0ea5e9, #7c6cff);
+      box-shadow: 0 10px 28px #22d3ee44;
+    }
+    .btn.pro:hover {
+      box-shadow: 0 14px 34px #22d3ee66;
+    }
+    .smartscreen-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      background: rgba(251, 191, 36, 0.08);
+      color: var(--m);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    .smartscreen-note strong { color: var(--warn); }
   </style>
 </head>
 <body>
@@ -270,8 +322,17 @@
 
   <nav class="nav">
     <div class="brand">
-      <div class="logo">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="tdmBoltGrad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#7c6cff"/>
+              <stop offset="100%" stop-color="#e879f9"/>
+            </linearGradient>
+          </defs>
+          <path d="M13.5 2L4 13.5h7l-1.5 8.5L20 10.5h-7L13.5 2z" fill="url(#tdmBoltGrad)" stroke="#ffffff55" stroke-width="0.9" stroke-linejoin="round"/>
+        </svg>
       </div>
       <span>Thunder Download Manager</span>
     </div>
@@ -283,28 +344,40 @@
         <a href="#install" data-i18n="navInstall">طريقة التثبيت</a>
         <a href="https://tally.so/r/Vp0Pgg" target="_blank" rel="noopener noreferrer" data-i18n="navFeedback">الشكاوى والمقترحات</a>
       </div>
-      <select class="lang-select" id="langSelect" aria-label="Language">
-        <option value="ar">العربية</option>
-        <option value="en">English</option>
-        <option value="fr">Français</option>
-        <option value="es">Español</option>
-        <option value="de">Deutsch</option>
-        <option value="tr">Türkçe</option>
-      </select>
+      <div class="lang-dd" id="langDropdown">
+        <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <svg class="lang-globe" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langCurrentLabel">العربية</span>
+          <span class="lang-code-pill" id="langCurrentCode">AR</span>
+          <svg class="lang-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu" role="listbox">
+          <button type="button" class="lang-opt active" data-lang="ar" role="option"><span>العربية</span><span class="lang-opt-meta">AR</span></button>
+          <button type="button" class="lang-opt" data-lang="en" role="option"><span>English</span><span class="lang-opt-meta">EN</span></button>
+          <button type="button" class="lang-opt" data-lang="fr" role="option"><span>Français</span><span class="lang-opt-meta">FR</span></button>
+          <button type="button" class="lang-opt" data-lang="es" role="option"><span>Español</span><span class="lang-opt-meta">ES</span></button>
+          <button type="button" class="lang-opt" data-lang="de" role="option"><span>Deutsch</span><span class="lang-opt-meta">DE</span></button>
+          <button type="button" class="lang-opt" data-lang="tr" role="option"><span>Türkçe</span><span class="lang-opt-meta">TR</span></button>
+        </div>
+      </div>
     </div>
   </nav>
 
   <main class="wrap">
     <section class="hero">
-      <div class="badge"><span data-i18n="badgeVer">الإصدار</span> <span class="num"><span id="verBadge">v1.1.5</span></span> • <span data-i18n="badgeOs">لويندوز 10 و 11</span> (<span class="num">x64</span>)</div>
+      <div class="badge"><span data-i18n="badgeVer">الإصدار</span> <span class="num"><span id="verBadge">v1.2.0</span></span> • <span data-i18n="badgeOs">لويندوز 10 و 11</span> (<span class="num">x64</span>)</div>
       <h1 data-i18n="heroTitle">حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager</h1>
       <p data-i18n="heroSub">
         مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل الفيديو وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge و Firefox، مع واجهة تدعم 6 لغات عالمية.
       </p>
       <div class="cta-row">
-        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.1.5.exe">
+        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.2.0.exe">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="ctaDownload">تحميل TDM لويندوز (Setup .exe)</span>
+        </a>
+        <a class="btn pro" id="proBuyBtn" href="https://thunderdownloader.gumroad.com/l/asyfim?wanted=true" target="_blank" rel="noopener noreferrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="ctaPro">TDM Pro ($15 مدى الحياة)</span>
         </a>
         <a class="btn sec" href="#features" data-i18n="ctaFeatures">استعراض المميزات</a>
       </div>
@@ -316,6 +389,8 @@
         <span data-i18n="metaBrowsers">متوافق مع Chrome &amp; Edge &amp; Firefox</span>
         <span>•</span>
         <span data-i18n="metaAuto">تحديثات تلقائية</span>
+        <span>•</span>
+        <a href="https://www.virustotal.com/gui/file/25da3100d36dd1d4b998d95fef975480df6d753654a24300323631fbef67ec09" target="_blank" rel="noopener noreferrer" style="color:#34d399; font-weight:700; text-decoration:none;" data-i18n="metaVt">✓ فحص VirusTotal نظيف (0/66)</a>
       </div>
     </section>
 
@@ -377,6 +452,27 @@
         <h3 data-i18n="f6Title">إضافة متصفح مدمجة</h3>
         <p data-i18n="f6Desc">التقاط تلقائي لتحميلات Chrome و Edge و Firefox مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.</p>
       </div>
+      <div class="card">
+        <div class="card-ic" style="color:var(--a); border-color:#7c6cff55;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </div>
+        <h3 data-i18n="f7Title">تورنت وروابط Magnet (Pro)</h3>
+        <p data-i18n="f7Desc">محرك تورنت مدمج بدون أي برامج خارجية لتحميل ملفات .torrent وروابط Magnet بسرعة عالية.</p>
+      </div>
+      <div class="card">
+        <div class="card-ic" style="color:var(--b); border-color:#22d3ee55; background:linear-gradient(135deg,#22d3ee24,#7c6cff18);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+        </div>
+        <h3 data-i18n="f8Title">أدوات الذكاء الاصطناعي (Pro)</h3>
+        <p data-i18n="f8Desc">تلخيص الفيديوهات والملفات، توليد وترجمة ملفات .srt، اسأل الملف، وإعادة التسمية الذكية عبر مفتاحك (BYOK).</p>
+      </div>
+      <div class="card">
+        <div class="card-ic" style="color:var(--ok); border-color:#34d39944; background:linear-gradient(135deg,#34d39924,#22d3ee18);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 data-i18n="f9Title">أمان وتحكم كامل</h3>
+        <p data-i18n="f9Desc">فحص تلقائي بـ Windows Defender ووضع Turbo / Eco في Pro، مع التحقق الفوري من بصمة SHA-256 و MD5.</p>
+      </div>
     </section>
 
     <!-- Latest News from Blogger -->
@@ -405,7 +501,7 @@
         <div class="step">
           <div class="step-num num">01</div>
           <h3 data-i18n="s1Title">حمّل وثبّت البرنامج</h3>
-          <p style="font-size:13px; color:var(--m); margin-top:4px;"><span data-i18n="s1Pre">شغّل ملف</span> <span class="num" id="stepExeName">Thunder-Download-Manager-Setup-1.1.5.exe</span> <span data-i18n="s1Post">واتبع خطوات التثبيت.</span></p>
+          <p style="font-size:13px; color:var(--m); margin-top:4px;"><span data-i18n="s1Pre">شغّل ملف</span> <span class="num" id="stepExeName">Thunder-Download-Manager-Setup-1.2.0.exe</span> <span data-i18n="s1Post">واتبع خطوات التثبيت.</span></p>
         </div>
         <div class="step">
           <div class="step-num num">02</div>
@@ -418,6 +514,7 @@
           <p style="font-size:13px; color:var(--m); margin-top:4px;" data-i18n="s3Desc">يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.</p>
         </div>
       </div>
+      <div class="smartscreen-note" data-i18n="smartScreenTip"><strong>ملاحظة Windows SmartScreen:</strong> لأن البرنامج مستقل وحديث الإصدار، قد يعرض ويندوز رسالة حماية عند أول تشغيل؛ اضغط <strong>More info</strong> ثم <strong>Run anyway</strong> للمتابعة بأمان.</div>
     </section>
 
     <footer>
@@ -448,22 +545,22 @@
         badgeVer: 'الإصدار', badgeOs: 'لويندوز 10 و 11',
         heroTitle: 'حمّل ملفاتك وفيديوهاتك بأقصى سرعة مع Thunder Download Manager',
         heroSub: 'مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل الفيديو وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge و Firefox، مع واجهة تدعم 6 لغات عالمية.',
-        ctaDownload: 'تحميل TDM لويندوز (Setup .exe)', ctaFeatures: 'استعراض المميزات',
-        metaFree: 'مجاني 100%', metaLangs: 'يدعم 6 لغات (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'متوافق مع Chrome & Edge & Firefox', metaAuto: 'تحديثات تلقائية',
+        ctaDownload: 'تحميل TDM لويندوز (Setup .exe)', ctaPro: 'TDM Pro ($15 مدى الحياة)', ctaFeatures: 'استعراض المميزات',
+        metaFree: 'مجاني 100%', metaLangs: 'يدعم 6 لغات (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'متوافق مع Chrome & Edge & Firefox', metaAuto: 'تحديثات تلقائية', metaVt: '✓ فحص VirusTotal نظيف (0/66)',
         statDownloads: 'إجمالي مرات التحميل', statRating: 'تقييم المستخدمين', statSpeed: 'تسريع التحميل المتوازي',
         f1Title: 'تسريع حتى 16 اتصالاً', f1Desc: 'تقسيم ذكي للملفات مع Work-Stealing والكتابة غير المتزامنة لتثبيت أقصى سرعة حتى 100%.',
         f2Title: 'تحميل الفيديو والـ Playlists', f2Desc: 'اختر الجودة المناسبة من فوق الفيديو مباشرة أو حمّل قوائم تشغيل كاملة مع ملفات الترجمة (.srt).',
         f3Title: 'تشغيل فوري وتحويل لصوت', f3Desc: 'شاهد الفيديو أثناء تحميله مباشرة، وحوّل الفيديوهات المكتملة إلى MP3 أو M4A بضغطة واحدة.',
         f4Title: 'فرز تلقائي في المجلدات', f4Desc: 'تنظيم تلقائي للملفات حسب نوعها في مجلدات Video و Music و Programs و Compressed و Images.',
         f5Title: 'استئناف وتجديد الروابط', f5Desc: 'إيقاف واستئناف في أي وقت، مع إمكانية تجديد الروابط المنتهية دون فقدان ما تم تحميله.',
-        f6Title: 'إضافة متصفح مدمجة', f6Desc: 'التقاط تلقائي لتحميلات Chrome و Edge و Firefox مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.',
+        f6Title: 'إضافة متصفح مدمجة', f6Desc: 'التقاط تلقائي لتحميلات Chrome و Edge و Firefox مع زر عائم أنيق فوق الفيديوهات وإمكانية الإيقاف المؤقت.', f7Title: 'تورنت وروابط Magnet (Pro)', f7Desc: 'محرك تورنت مدمج بدون أي برامج خارجية لتحميل ملفات .torrent وروابط Magnet بسرعة عالية.', f8Title: 'أدوات الذكاء الاصطناعي (Pro)', f8Desc: 'تلخيص الفيديوهات والملفات، توليد وترجمة ملفات .srt، اسأل الملف، وإعادة التسمية الذكية عبر مفتاحك (BYOK).', f9Title: 'أمان وتحكم كامل', f9Desc: 'فحص تلقائي بـ Windows Defender ووضع Turbo / Eco في Pro، مع التحقق الفوري من بصمة SHA-256 و MD5.',
         newsHead: 'آخر الأخبار والتحديثات', newsSub: 'تابع أحدث إصدارات ومزايا Thunder Download Manager مباشرة',
         newsLoading: 'جاري تحميل آخر الأخبار...', newsReadMore: 'اقرأ المزيد', newsAll: 'عرض كل الأخبار على المدونة',
         revHead: 'آراء المستخدمين والتعليقات', revSub: 'تجارب حقيقية من مستخدمي Thunder Download Manager',
         installHead: 'طريقة التثبيت في 3 خطوات',
         s1Title: 'حمّل وثبّت البرنامج', s1Pre: 'شغّل ملف', s1Post: 'واتبع خطوات التثبيت.',
         s2Title: 'أضف إضافة المتصفح', s2Desc: 'من الإعدادات داخل البرنامج اضغط "فتح مجلد الإضافة" أو ثبّتها على Edge / Chrome / Firefox.',
-        s3Title: 'استمتع بالتحميل', s3Desc: 'يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.'
+        s3Title: 'استمتع بالتحميل', s3Desc: 'يعمل البرنامج في الخلفية بشريط المهام ليلتقط تحميلاتك وفيديوهاتك تلقائياً.', smartScreenTip: 'ملاحظة Windows SmartScreen: لأن البرنامج مستقل وحديث الإصدار، قد يعرض ويندوز رسالة حماية عند أول تشغيل؛ اضغط More info ثم Run anyway للمتابعة بأمان.'
       },
       en: {
         dir: 'ltr',
@@ -471,22 +568,22 @@
         badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
         heroTitle: 'Download Files & Videos at Maximum Speed with Thunder Download Manager',
         heroSub: 'Free, lightweight Windows download manager with 16x multi-connection acceleration, playlist & subtitle support, watch-while-downloading, one-click MP3 conversion, Chrome/Edge/Firefox extensions, and 6 languages.',
-        ctaDownload: 'Download TDM for Windows (.exe)', ctaFeatures: 'Explore Features',
-        metaFree: '100% Freeware', metaLangs: '6 Languages (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox Ready', metaAuto: 'Auto-Updates',
+        ctaDownload: 'Download TDM for Windows (.exe)', ctaPro: 'TDM Pro ($15 Lifetime)', ctaFeatures: 'Explore Features',
+        metaFree: '100% Freeware', metaLangs: '6 Languages (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox Ready', metaAuto: 'Auto-Updates', metaVt: '✓ VirusTotal Clean (0/66)',
         statDownloads: 'Total Downloads', statRating: 'User Rating', statSpeed: 'Parallel Acceleration',
         f1Title: 'Up to 16x Acceleration', f1Desc: 'Smart chunk splitting with Work-Stealing and async disk writes to sustain full bandwidth speed.',
         f2Title: 'Video & Playlist Capture', f2Desc: 'Pick your preferred quality directly above the video or grab full playlists with .srt subtitles.',
         f3Title: 'Stream & Convert to Audio', f3Desc: 'Preview videos while downloading and convert completed files to MP3 or M4A in one click.',
         f4Title: 'Auto Folder Sorting', f4Desc: 'Automatically organizes finished downloads into Video, Music, Programs, Compressed, and Images.',
         f5Title: 'Pause, Resume & Refresh Links', f5Desc: 'Pause and resume anytime, and refresh expired download URLs without losing progress.',
-        f6Title: 'Built-in Browser Extension', f6Desc: 'Automatic interception for Chrome, Edge, and Firefox with a floating media button and quick pause.',
+        f6Title: 'Built-in Browser Extension', f6Desc: 'Automatic interception for Chrome, Edge, and Firefox with a floating media button and quick pause.', f7Title: 'Torrent & Magnet Support (Pro)', f7Desc: 'Built-in torrent engine with no extra apps needed for .torrent files and magnet links.', f8Title: 'Gemini AI Tools (Pro)', f8Desc: 'Summarize videos/PDFs, generate & translate .srt subtitles, Ask the File, and Smart Rename (BYOK).', f9Title: 'Security & Full Control', f9Desc: 'Auto Windows Defender virus scan, Turbo / Eco toggle in Pro, plus instant SHA-256 & MD5 checksum verification.',
         newsHead: 'Latest News & Updates', newsSub: 'Stay up to date with the newest TDM releases and announcements',
         newsLoading: 'Loading latest news...', newsReadMore: 'Read more', newsAll: 'View all posts on the blog',
         revHead: 'User Reviews', revSub: 'Real feedback from Thunder Download Manager users',
         installHead: 'Install in 3 Easy Steps',
         s1Title: 'Download & Install', s1Pre: 'Run', s1Post: 'and follow the setup wizard.',
         s2Title: 'Add Browser Extension', s2Desc: 'Open Settings in TDM and install the companion extension for Edge, Chrome, or Firefox.',
-        s3Title: 'Enjoy Faster Downloads', s3Desc: 'TDM runs quietly in your system tray to capture downloads and media streams automatically.'
+        s3Title: 'Enjoy Faster Downloads', s3Desc: 'TDM runs quietly in your system tray to capture downloads and media streams automatically.', smartScreenTip: 'Windows SmartScreen Note: If Windows shows a SmartScreen prompt on first launch, click More info → Run anyway to proceed safely.'
       },
       fr: {
         dir: 'ltr',
@@ -494,22 +591,22 @@
         badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
         heroTitle: 'Téléchargez à vitesse maximale avec Thunder Download Manager',
         heroSub: 'Gestionnaire de téléchargement gratuit et léger pour Windows avec accélération 16x, capture vidéo et playlists, conversion MP3, extensions Chrome/Edge/Firefox et interface en 6 langues.',
-        ctaDownload: 'Télécharger TDM pour Windows (.exe)', ctaFeatures: 'Voir les fonctionnalités',
-        metaFree: '100% Gratuit', metaLangs: '6 Langues (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Compatible Chrome, Edge & Firefox', metaAuto: 'Mises à jour auto',
+        ctaDownload: 'Télécharger TDM pour Windows (.exe)', ctaPro: 'TDM Pro ($15 À vie)', ctaFeatures: 'Voir les fonctionnalités',
+        metaFree: '100% Gratuit', metaLangs: '6 Langues (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Compatible Chrome, Edge & Firefox', metaAuto: 'Mises à jour auto', metaVt: '✓ VirusTotal Sain (0/66)',
         statDownloads: 'Téléchargements totaux', statRating: 'Note utilisateurs', statSpeed: 'Accélération parallèle',
         f1Title: 'Accélération jusqu’à 16x', f1Desc: 'Segmentation intelligente avec Work-Stealing et écriture asynchrone pour un débit maximal.',
         f2Title: 'Vidéos & Playlists', f2Desc: 'Choisissez la qualité directement sur la vidéo ou téléchargez des playlists complètes avec sous-titres.',
         f3Title: 'Lecture instantanée & MP3', f3Desc: 'Regardez la vidéo pendant le téléchargement et convertissez-la en MP3 ou M4A en un clic.',
         f4Title: 'Tri automatique', f4Desc: 'Classe automatiquement vos fichiers dans Vidéo, Musique, Programmes, Compressés et Images.',
         f5Title: 'Pause & Reprise', f5Desc: 'Mettez en pause, reprenez et actualisez les liens expirés sans perdre votre progression.',
-        f6Title: 'Extension navigateur', f6Desc: 'Capture automatique sur Chrome, Edge et Firefox avec bouton flottant sur les vidéos.',
+        f6Title: 'Extension navigateur', f6Desc: 'Capture automatique sur Chrome, Edge et Firefox avec bouton flottant sur les vidéos.', f7Title: 'Torrents & Liens Magnet (Pro)', f7Desc: 'Moteur torrent intégré sans logiciel externe pour fichiers .torrent et liens magnet.', f8Title: 'Outils IA Gemini (Pro)', f8Desc: 'Résumé vidéo/PDF, sous-titres .srt, questions sur le fichier et renommage intelligent (BYOK).', f9Title: 'Sécurité & Contrôle', f9Desc: 'Analyse Windows Defender auto, mode Turbo / Eco en Pro et vérification SHA-256 / MD5.',
         newsHead: 'Dernières actualités', newsSub: 'Suivez les dernières nouveautés et mises à jour de TDM',
         newsLoading: 'Chargement des actualités...', newsReadMore: 'Lire la suite', newsAll: 'Voir le blog officiel',
         revHead: 'Avis des utilisateurs', revSub: 'Retours réels de la communauté TDM',
         installHead: 'Installation en 3 étapes',
         s1Title: 'Télécharger et installer', s1Pre: 'Lancez', s1Post: 'et suivez l’assistant.',
         s2Title: 'Ajouter l’extension', s2Desc: 'Installez l’extension compagnon depuis les paramètres pour Edge, Chrome ou Firefox.',
-        s3Title: 'Profitez de la vitesse', s3Desc: 'TDM reste actif en arrière-plan pour capturer vos téléchargements automatiquement.'
+        s3Title: 'Profitez de la vitesse', s3Desc: 'TDM reste actif en arrière-plan pour capturer vos téléchargements automatiquement.', smartScreenTip: 'Note Windows SmartScreen : si Windows affiche un avertissement, cliquez sur Informations complémentaires → Exécuter quand même.'
       },
       es: {
         dir: 'ltr',
@@ -517,22 +614,22 @@
         badgeVer: 'Versión', badgeOs: 'Windows 10 y 11',
         heroTitle: 'Descarga archivos y videos a máxima velocidad con Thunder Download Manager',
         heroSub: 'Gestor de descargas gratuito para Windows con aceleración de hasta 16 conexiones, captura de videos y listas, conversión a MP3, extensiones para Chrome/Edge/Firefox y 6 idiomas.',
-        ctaDownload: 'Descargar TDM para Windows (.exe)', ctaFeatures: 'Ver funciones',
-        metaFree: '100% Gratis', metaLangs: '6 Idiomas (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge y Firefox', metaAuto: 'Actualizaciones auto',
+        ctaDownload: 'Descargar TDM para Windows (.exe)', ctaPro: 'TDM Pro ($15 Vitalicio)', ctaFeatures: 'Ver funciones',
+        metaFree: '100% Gratis', metaLangs: '6 Idiomas (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge y Firefox', metaAuto: 'Actualizaciones auto', metaVt: '✓ VirusTotal Limpio (0/66)',
         statDownloads: 'Descargas totales', statRating: 'Valoración', statSpeed: 'Aceleración paralela',
         f1Title: 'Hasta 16 conexiones', f1Desc: 'División inteligente de archivos con Work-Stealing para aprovechar todo tu ancho de banda.',
         f2Title: 'Videos y Playlists', f2Desc: 'Elige la calidad sobre el video o descarga listas completas con subtítulos (.srt).',
         f3Title: 'Vista previa y MP3', f3Desc: 'Reproduce videos mientras se descargan y conviértelos a MP3 o M4A en un clic.',
         f4Title: 'Orden automático', f4Desc: 'Organiza automáticamente tus archivos en Video, Música, Programas, Comprimidos e Imágenes.',
         f5Title: 'Pausa y reanudación', f5Desc: 'Pausa, reanuda y actualiza enlaces caducados sin perder el progreso.',
-        f6Title: 'Extensión integrada', f6Desc: 'Captura automática en Chrome, Edge y Firefox con botón flotante sobre videos.',
+        f6Title: 'Extensión integrada', f6Desc: 'Captura automática en Chrome, Edge y Firefox con botón flotante sobre videos.', f7Title: 'Torrents y enlaces Magnet (Pro)', f7Desc: 'Motor torrent integrado sin apps adicionales para archivos .torrent y enlaces magnet.', f8Title: 'Herramientas IA Gemini (Pro)', f8Desc: 'Resúmenes de video/PDF, subtítulos .srt, chat con archivos y renombrado inteligente (BYOK).', f9Title: 'Seguridad y Control', f9Desc: 'Escaneo automático con Windows Defender, modo Turbo / Eco en Pro y verificación SHA-256 / MD5.',
         newsHead: 'Últimas noticias', newsSub: 'Novedades y actualizaciones recientes de TDM',
         newsLoading: 'Cargando noticias...', newsReadMore: 'Leer más', newsAll: 'Ver todas las noticias',
         revHead: 'Opiniones de usuarios', revSub: 'Experiencias reales con Thunder Download Manager',
         installHead: 'Instala en 3 pasos',
         s1Title: 'Descarga e instala', s1Pre: 'Ejecuta', s1Post: 'y sigue el instalador.',
         s2Title: 'Añade la extensión', s2Desc: 'Activa la extensión desde Ajustes para Edge, Chrome o Firefox.',
-        s3Title: 'Disfruta descargando', s3Desc: 'TDM funciona en segundo plano capturando enlaces y videos automáticamente.'
+        s3Title: 'Disfruta descargando', s3Desc: 'TDM funciona en segundo plano capturando enlaces y videos automáticamente.', smartScreenTip: 'Nota de Windows SmartScreen: si Windows muestra una advertencia al abrir, haz clic en Más información → Ejecutar de todas formas.'
       },
       de: {
         dir: 'ltr',
@@ -540,22 +637,22 @@
         badgeVer: 'Version', badgeOs: 'Windows 10 & 11',
         heroTitle: 'Dateien & Videos mit maximaler Geschwindigkeit laden — Thunder Download Manager',
         heroSub: 'Kostenloser Windows-Download-Manager mit bis zu 16 parallelen Verbindungen, Video- & Playlist-Capture, MP3-Konvertierung, Chrome/Edge/Firefox-Erweiterung und 6 Sprachen.',
-        ctaDownload: 'TDM für Windows laden (.exe)', ctaFeatures: 'Funktionen ansehen',
-        metaFree: '100% Kostenlos', metaLangs: '6 Sprachen (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Auto-Updates',
+        ctaDownload: 'TDM für Windows laden (.exe)', ctaPro: 'TDM Pro ($15 Lifetime)', ctaFeatures: 'Funktionen ansehen',
+        metaFree: '100% Kostenlos', metaLangs: '6 Sprachen (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Auto-Updates', metaVt: '✓ VirusTotal Sauber (0/66)',
         statDownloads: 'Downloads gesamt', statRating: 'Nutzerbewertung', statSpeed: 'Parallele Beschleunigung',
         f1Title: 'Bis zu 16x schneller', f1Desc: 'Intelligentes Segmentieren mit Work-Stealing für konstant maximale Download-Geschwindigkeit.',
         f2Title: 'Videos & Playlists', f2Desc: 'Qualität direkt am Video wählen oder komplette Playlists inkl. Untertitel (.srt) laden.',
         f3Title: 'Sofort abspielen & MP3', f3Desc: 'Videos schon während des Downloads ansehen und per Klick in MP3 oder M4A umwandeln.',
         f4Title: 'Auto-Sortierung', f4Desc: 'Sortiert Dateien automatisch in Video, Musik, Programme, Archive und Bilder.',
         f5Title: 'Pause & Link-Erneuerung', f5Desc: 'Jederzeit pausieren, fortsetzen und abgelaufene Download-Links ohne Verlust erneuern.',
-        f6Title: 'Browser-Erweiterung', f6Desc: 'Automatische Übernahme in Chrome, Edge und Firefox mit schwebendem Video-Button.',
+        f6Title: 'Browser-Erweiterung', f6Desc: 'Automatische Übernahme in Chrome, Edge und Firefox mit schwebendem Video-Button.', f7Title: 'Torrent & Magnet-Links (Pro)', f7Desc: 'Integrierte Torrent-Engine ohne Zusatzprogramme für .torrent-Dateien und Magnet-Links.', f8Title: 'Gemini KI-Tools (Pro)', f8Desc: 'Video-/PDF-Zusammenfassung, .srt-Untertitel, Datei-Chat und Smart Rename (BYOK).', f9Title: 'Sicherheit & Kontrolle', f9Desc: 'Auto-Virenscan mit Windows Defender, Turbo/Eco-Modus in Pro sowie SHA-256 & MD5 Prüfung.',
         newsHead: 'Aktuelle News & Updates', newsSub: 'Die neuesten Releases und Ankündigungen zu TDM',
         newsLoading: 'Lade Neuigkeiten...', newsReadMore: 'Weiterlesen', newsAll: 'Alle Beiträge im Blog',
         revHead: 'Nutzerbewertungen', revSub: 'Echte Erfahrungen mit Thunder Download Manager',
         installHead: 'In 3 Schritten installiert',
         s1Title: 'Herunterladen & installieren', s1Pre: 'Starte', s1Post: 'und folge dem Setup.',
         s2Title: 'Erweiterung hinzufügen', s2Desc: 'Installiere die Begleit-Erweiterung für Edge, Chrome oder Firefox über die Einstellungen.',
-        s3Title: 'Schneller laden', s3Desc: 'TDM läuft unauffällig im Hintergrund und erkennt Downloads automatisch.'
+        s3Title: 'Schneller laden', s3Desc: 'TDM läuft unauffällig im Hintergrund und erkennt Downloads automatisch.', smartScreenTip: 'Windows SmartScreen-Hinweis: Klicken Sie beim ersten Start ggf. auf Weitere Informationen → Trotzdem ausführen.'
       },
       tr: {
         dir: 'ltr',
@@ -563,22 +660,22 @@
         badgeVer: 'Sürüm', badgeOs: 'Windows 10 & 11',
         heroTitle: 'Thunder Download Manager ile Dosyaları ve Videoları Maksimum Hızda İndirin',
         heroSub: '16x çoklu bağlantı hızlandırma, video ve oynatma listesi desteği, indirirken izleme, tek tıkla MP3 dönüştürme, Chrome/Edge/Firefox eklentisi ve 6 dil desteği sunan ücretsiz Windows indirme yöneticisi.',
-        ctaDownload: 'Windows için TDM İndir (.exe)', ctaFeatures: 'Özellikleri İncele',
-        metaFree: '%100 Ücretsiz', metaLangs: '6 Dil (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Otomatik Güncelleme',
+        ctaDownload: 'Windows için TDM İndir (.exe)', ctaPro: 'TDM Pro ($15 Ömür Boyu)', ctaFeatures: 'Özellikleri İncele',
+        metaFree: '%100 Ücretsiz', metaLangs: '6 Dil (AR / EN / DE / FR / ES / TR)', metaBrowsers: 'Chrome, Edge & Firefox', metaAuto: 'Otomatik Güncelleme', metaVt: '✓ VirusTotal Temiz (0/66)',
         statDownloads: 'Toplam İndirme', statRating: 'Kullanıcı Puanı', statSpeed: 'Paralel Hızlandırma',
         f1Title: '16x Hızlandırma', f1Desc: 'Akıllı parçalama ve Work-Stealing teknolojisi ile internet hızınızı sonuna kadar kullanın.',
         f2Title: 'Video ve Oynatma Listesi', f2Desc: 'Video üzerinden kalite seçin veya altyazılı (.srt) tüm oynatma listesini indirin.',
         f3Title: 'Anında İzle ve MP3 Yap', f3Desc: 'Videoyu inerken izleyin ve tek tıkla MP3 veya M4A ses dosyasına dönüştürün.',
         f4Title: 'Otomatik Klasörleme', f4Desc: 'Dosyaları Video, Müzik, Programlar, Sıkıştırılmış ve Resimler klasörlerine otomatik ayırır.',
         f5Title: 'Duraklat ve Bağlantı Yenile', f5Desc: 'İstediğiniz zaman duraklatın ve süresi dolan bağlantıları veri kaybetmeden yenileyin.',
-        f6Title: 'Tarayıcı Eklentisi', f6Desc: 'Chrome, Edge ve Firefox için otomatik indirme yakalama ve video üstü hızlı indirme butonu.',
+        f6Title: 'Tarayıcı Eklentisi', f6Desc: 'Chrome, Edge ve Firefox için otomatik indirme yakalama ve video üstü hızlı indirme butonu.', f7Title: 'Torrent ve Magnet Desteği (Pro)', f7Desc: 'Ek uygulama gerektirmeyen yerleşik torrent motoru ile .torrent ve magnet indirmeleri.', f8Title: 'Gemini AI Araçları (Pro)', f8Desc: 'Video/PDF özeti, .srt altyazı oluşturma/çeviri, Dosyaya Sor ve Akıllı Yeniden Adlandırma (BYOK).', f9Title: 'Güvenlik ve Tam Kontrol', f9Desc: 'Otomatik Windows Defender taraması, Pro Turbo/Eco modu ve SHA-256 / MD5 doğrulaması.',
         newsHead: 'Son Haberler ve Güncellemeler', newsSub: 'En yeni TDM sürümlerini ve duyurularını takip edin',
         newsLoading: 'Haberler yükleniyor...', newsReadMore: 'Devamını oku', newsAll: 'Blogdaki tüm yazılar',
         revHead: 'Kullanıcı Yorumları', revSub: 'TDM kullanıcılarından gerçek deneyimler',
         installHead: '3 Adımda Kurulum',
         s1Title: 'İndirin ve Kurun', s1Pre: 'Çalıştırın:', s1Post: 've kurulumu tamamlayın.',
         s2Title: 'Tarayıcı Eklentisini Ekleyin', s2Desc: 'Ayarlar bölümünden Edge, Chrome veya Firefox eklentisini kurun.',
-        s3Title: 'Hızın Tadını Çıkarın', s3Desc: 'TDM sistem tepsisinde sessizce çalışır ve indirmelerinizi otomatik yakalar.'
+        s3Title: 'Hızın Tadını Çıkarın', s3Desc: 'TDM sistem tepsisinde sessizce çalışır ve indirmelerinizi otomatik yakalar.', smartScreenTip: 'Windows SmartScreen Notu: İlk çalıştırmada uyarı çıkarsa Ek bilgi → Yine de çalıştır seçeneğine tıklayın.'
       }
     };
 
@@ -653,14 +750,24 @@
       grid.replaceChildren(...nodes);
     }
 
+    const LANG_NAMES = {
+      ar: 'العربية', en: 'English', fr: 'Français',
+      es: 'Español', de: 'Deutsch', tr: 'Türkçe'
+    };
+
     function applyLang(lang) {
       const dict = I18N[lang] || I18N.ar;
       currentLang = I18N[lang] ? lang : 'ar';
       localStorage.setItem('tdm_site_lang', currentLang);
       document.documentElement.lang = currentLang;
       document.documentElement.dir = dict.dir;
-      const sel = document.getElementById('langSelect');
-      if (sel) sel.value = currentLang;
+      const lbl = document.getElementById('langCurrentLabel');
+      const code = document.getElementById('langCurrentCode');
+      if (lbl) lbl.textContent = LANG_NAMES[currentLang] || 'العربية';
+      if (code) code.textContent = currentLang.toUpperCase();
+      document.querySelectorAll('.lang-opt').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === currentLang);
+      });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
@@ -670,9 +777,34 @@
       if (cachedNewsPosts) renderNewsCards(cachedNewsPosts);
     }
 
-    document.getElementById('langSelect').addEventListener('change', (e) => {
-      applyLang(e.target.value);
-    });
+    const langDd = document.getElementById('langDropdown');
+    const langBtn = document.getElementById('langBtn');
+    if (langDd && langBtn) {
+      langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langDd.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.querySelectorAll('.lang-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          applyLang(opt.dataset.lang);
+          langDd.classList.remove('open');
+          langBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!langDd.contains(e.target)) {
+          langDd.classList.remove('open');
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          langDd.classList.remove('open');
+          langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
 
     // 1. Live GitHub Releases Download Counter
     const GH_REPO = 'blazod/tdm';
