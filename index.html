@@ -371,7 +371,7 @@
         مدير تحميلات مجاني وسريع لويندوز بتقنية تقسيم الملفات حتى 16 اتصالاً متوازياً، مع دعم تحميل الفيديو وقوائم التشغيل، تشغيل الفيديو أثناء التحميل، تحويل الفيديو إلى MP3، وإضافة رسمية لمتصفحات Chrome و Edge و Firefox، مع واجهة تدعم 6 لغات عالمية.
       </p>
       <div class="cta-row">
-        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.2.0.exe">
+        <a class="btn" id="downloadBtn" href="https://github.com/blazod/tdm/releases/latest/download/Thunder-Download-Manager-Setup-1.2.4.exe">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span data-i18n="ctaDownload">تحميل TDM لويندوز (Setup .exe)</span>
         </a>
@@ -809,7 +809,8 @@
     // 1. Live GitHub Releases Download Counter
     const GH_REPO = 'blazod/tdm';
     const counterEl = document.getElementById('dlCounter');
-    let baseCount = 0;
+    const ARCHIVED_DOWNLOADS = 211;
+    let baseCount = ARCHIVED_DOWNLOADS;
 
     function updateCounterDisplay(val) {
       counterEl.textContent = Number(val).toLocaleString('en-US') + '+';
@@ -820,7 +821,7 @@
       .then((r) => r.json())
       .then((releases) => {
         if (!Array.isArray(releases)) return;
-        let total = 0;
+        let total = ARCHIVED_DOWNLOADS;
         let latestExe = null;
         let latestTag = null;
         for (const rel of releases) {
