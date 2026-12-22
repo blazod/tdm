@@ -701,11 +701,30 @@
     let currentLang = 'ar';
     let cachedNewsPosts = null;
 
+    const COUNTRY_LANGS = {
+      ar: 'DZ BH KM DJ EG IQ JO KW LB LY MR MA OM PS QA SA SO SD SY TN AE YE',
+      de: 'DE AT LI LU',
+      es: 'ES MX AR BO CL CO CR CU DO EC SV GQ GT HN NI PA PY PE PR UY VE',
+      fr: 'FR BE BF BI BJ CD CF CG CI CM GA GN HT LU MC MG ML NE RW SN TD TG',
+      tr: 'TR'
+    };
+
     function detectInitialLang() {
       const saved = localStorage.getItem('tdm_site_lang');
       if (saved && I18N[saved]) return saved;
-      const nav = (navigator.language || 'ar').slice(0, 2).toLowerCase();
-      if (I18N[nav]) return nav;
+      const locales = navigator.languages?.length ? navigator.languages : [navigator.language || ''];
+      for (const locale of locales) {
+        try {
+          const { language, region } = new Intl.Locale(locale);
+          for (const [lang, countries] of Object.entries(COUNTRY_LANGS)) {
+            if (countries.split(' ').includes(region)) return lang;
+          }
+          if (I18N[language]) return language;
+        } catch {
+          const language = locale.slice(0, 2).toLowerCase();
+          if (I18N[language]) return language;
+        }
+      }
       return 'en';
     }
 
