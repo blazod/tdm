@@ -3,7 +3,7 @@
 **Free, fast, ad-free Windows download manager with 16x multi-connection acceleration & browser extension.**
 
 🌐 **Official Website & Download:** [https://tdm.is-a.software/](https://tdm.is-a.software/)  
-📦 **Latest Release (Windows Installer):** [Download v1.1.5](https://github.com/blazod/tdm/releases/latest)
+📦 **Latest Release (Windows Installer):** [Download v1.2.8](https://github.com/blazod/tdm/releases/latest)
 
 ## Features
 - **16x Multi-Connection Engine** with pause, resume, and automatic speed boost
